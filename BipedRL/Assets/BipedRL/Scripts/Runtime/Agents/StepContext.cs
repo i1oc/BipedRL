@@ -21,24 +21,32 @@ namespace BipedRL.Agents
         /// <summary>The stepping rhythm the robot is asked to follow.</summary>
         public GaitClock Gait { get; }
 
+        /// <summary>Time between two decisions, in seconds.</summary>
+        public float TimeStep { get; }
+
         /// <summary>Actions just chosen by the policy, clamped to [-1, 1].</summary>
         public IReadOnlyList<float> Actions { get; }
 
         /// <summary>Actions chosen at the previous decision.</summary>
         public IReadOnlyList<float> PreviousActions { get; }
 
+        /// <summary>Joint velocities at the previous decision, in rad/s; zero after a reset.</summary>
+        public IReadOnlyList<float> PreviousJointVelocities { get; }
+
+        public IReadOnlyList<string> JointNames => robot.JointNames;
         public IReadOnlyList<float> DefaultJointAngles => robot.DefaultJointAngles;
         public IReadOnlyList<float> JointLowerLimits => robot.JointLowerLimits;
         public IReadOnlyList<float> JointUpperLimits => robot.JointUpperLimits;
-        public float DefaultBaseHeight => robot.DefaultBaseHeight;
 
-        public StepContext(RobotBody robot, GaitClock gait, IReadOnlyList<float> actions,
-                           IReadOnlyList<float> previousActions)
+        public StepContext(RobotBody robot, GaitClock gait, float timeStep, IReadOnlyList<float> actions,
+                           IReadOnlyList<float> previousActions, IReadOnlyList<float> previousJointVelocities)
         {
             this.robot = robot;
             Gait = gait;
+            TimeStep = timeStep;
             Actions = actions;
             PreviousActions = previousActions;
+            PreviousJointVelocities = previousJointVelocities;
         }
 
         public void Update(RobotState state, VelocityTarget target)
