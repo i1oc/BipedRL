@@ -12,8 +12,9 @@ namespace BipedRL.Editor.Agents
 {
     /// <summary>
     /// Editor menu that creates the locomotion agent prefab around the H1 prefab, with its
-    /// episode configuration and the assets it uses. Assets that already exist are reused and
-    /// never overwritten, so tuned values are kept.
+    /// episode configuration and the assets it uses. It can be run again: the episode then
+    /// lists the current reward terms and conditions, while assets that already exist keep
+    /// their tuned values and an existing prefab is left as it is.
     /// </summary>
     public static class LocomotionAgentMenu
     {
@@ -29,9 +30,13 @@ namespace BipedRL.Editor.Agents
         [MenuItem("BipedRL/Agents/Create Locomotion Agent")]
         private static void CreateLocomotionAgent()
         {
+            RobotSettingsAssets.EnsureFolder(Folder);
+            EpisodeConfig episode = UpdateEpisodeConfig();
+            var ranges = LoadOrCreate<VelocityTargetRanges>();
+
             if (AssetDatabase.LoadAssetAtPath<GameObject>(H1AssetPaths.LocomotionAgentPrefab) != null)
             {
-                Debug.Log($"{H1AssetPaths.LocomotionAgentPrefab} already exists; nothing was changed.");
+                Debug.Log($"{H1AssetPaths.LocomotionAgentPrefab} already exists and was left as it is.");
                 return;
             }
 
@@ -41,10 +46,6 @@ namespace BipedRL.Editor.Agents
                 Debug.LogError($"Could not find the robot prefab at {H1AssetPaths.Prefab}. Build it first.");
                 return;
             }
-
-            RobotSettingsAssets.EnsureFolder(Folder);
-            EpisodeConfig episode = LoadOrCreateEpisodeConfig();
-            var ranges = LoadOrCreate<VelocityTargetRanges>();
 
             var root = new GameObject("H1LocomotionAgent");
             try
@@ -77,14 +78,31 @@ namespace BipedRL.Editor.Agents
             }
         }
 
-        // Reward terms are added by the locomotion rewards; until then only the episode end is set.
-        private static EpisodeConfig LoadOrCreateEpisodeConfig()
+        private static EpisodeConfig UpdateEpisodeConfig()
         {
-            var config = AssetDatabase.LoadAssetAtPath<EpisodeConfig>(EpisodeConfigPath);
-            if (config != null)
+            // Unitree's H1 weights (unitree_rl_gym). The agent multiplies the total by the
+            // 0.02 s decision period, as Unitree does.
+            RewardTerm[] terms =
             {
-                return config;
-            }
+                LoadOrCreate<LinearVelocityTrackingTerm>(term => term.Configure(1f)),
+                LoadOrCreate<YawRateTrackingTerm>(term => term.Configure(0.5f)),
+                LoadOrCreate<VerticalVelocityTerm>(term => term.Configure(-2f)),
+                LoadOrCreate<RollPitchRateTerm>(term => term.Configure(-0.05f)),
+                LoadOrCreate<TiltTerm>(term => term.Configure(-1f)),
+                LoadOrCreate<BaseHeightTerm>(term => term.Configure(-10f)),
+                LoadOrCreate<JointAccelerationTerm>(term => term.Configure(-2.5e-7f)),
+                LoadOrCreate<LegContactTerm>(term => term.Configure(-1f)),
+
+                // Unitree's -0.01 applies to the raw network output; our actions are that
+                // output divided by 3, so the weight is 9 times larger.
+                LoadOrCreate<ActionRateTerm>(term => term.Configure(-0.09f)),
+                LoadOrCreate<JointLimitTerm>(term => term.Configure(-5f)),
+                LoadOrCreate<AliveTerm>(term => term.Configure(0.15f)),
+                LoadOrCreate<HipPositionTerm>(term => term.Configure(-1f)),
+                LoadOrCreate<FootSlipTerm>(term => term.Configure(-0.2f)),
+                LoadOrCreate<SwingHeightTerm>(term => term.Configure(-20f)),
+                LoadOrCreate<GaitContactTerm>(term => term.Configure(0.18f))
+            };
 
             TerminationCondition[] conditions =
             {
@@ -92,16 +110,31 @@ namespace BipedRL.Editor.Agents
                 LoadOrCreate<LeanLimitCondition>()
             };
 
-            config = ScriptableObject.CreateInstance<EpisodeConfig>();
-            config.Configure(Array.Empty<RewardTerm>(), conditions);
-            AssetDatabase.CreateAsset(config, EpisodeConfigPath);
+            var config = AssetDatabase.LoadAssetAtPath<EpisodeConfig>(EpisodeConfigPath);
+            bool isNew = config == null;
+            if (isNew)
+            {
+                config = ScriptableObject.CreateInstance<EpisodeConfig>();
+            }
+
+            config.Configure(terms, conditions, positiveRewardOnly: true);
+            if (isNew)
+            {
+                AssetDatabase.CreateAsset(config, EpisodeConfigPath);
+                Debug.Log($"Created {EpisodeConfigPath}.");
+            }
+            else
+            {
+                EditorUtility.SetDirty(config);
+                Debug.Log($"Updated the reward terms and conditions of {EpisodeConfigPath}.");
+            }
+
             AssetDatabase.SaveAssets();
-            Debug.Log($"Created {EpisodeConfigPath}.");
             return config;
         }
 
-        // Values use the defaults declared in each class.
-        private static T LoadOrCreate<T>() where T : ScriptableObject
+        // Other values use the defaults declared in each class.
+        private static T LoadOrCreate<T>(Action<T> setDefaults = null) where T : ScriptableObject
         {
             string path = $"{Folder}/{typeof(T).Name}.asset";
             var asset = AssetDatabase.LoadAssetAtPath<T>(path);
@@ -111,6 +144,7 @@ namespace BipedRL.Editor.Agents
             }
 
             asset = ScriptableObject.CreateInstance<T>();
+            setDefaults?.Invoke(asset);
             AssetDatabase.CreateAsset(asset, path);
             Debug.Log($"Created {path}.");
             return asset;
