@@ -40,6 +40,7 @@ namespace BipedRL.Agents
         private VelocityTarget target;
         private float[] actions;
         private float[] previousActions;
+        private float[] previousJointVelocities;
         private float[] jointTargets;
         private StepContext step;
 
@@ -76,8 +77,9 @@ namespace BipedRL.Agents
 
             actions = new float[robot.JointCount];
             previousActions = new float[robot.JointCount];
+            previousJointVelocities = new float[robot.JointCount];
             jointTargets = new float[robot.JointCount];
-            step = new StepContext(robot, gait, actions, previousActions);
+            step = new StepContext(robot, gait, PolicyPeriod, actions, previousActions, previousJointVelocities);
             CheckConfiguration();
         }
 
@@ -87,6 +89,7 @@ namespace BipedRL.Agents
             robot.ResetPose(transform.position, transform.rotation);
             Array.Clear(actions, 0, actions.Length);
             Array.Clear(previousActions, 0, previousActions.Length);
+            Array.Clear(previousJointVelocities, 0, previousJointVelocities.Length);
             targetSource.Restart();
         }
 
@@ -133,8 +136,17 @@ namespace BipedRL.Agents
 
             robot.SetJointTargets(jointTargets);
 
-            step.Update(robot.ReadState(), target);
-            AddReward(episodeConfig.ComputeReward(step));
+            RobotState state = robot.ReadState();
+            step.Update(state, target);
+
+            // As in Unitree's training, the weights are rates per second of simulated time.
+            AddReward(episodeConfig.ComputeReward(step) * PolicyPeriod);
+
+            for (int joint = 0; joint < robot.JointCount; joint++)
+            {
+                previousJointVelocities[joint] = state.JointVelocities[joint];
+            }
+
             if (episodeConfig.IsEpisodeOver(step))
             {
                 EndEpisode();

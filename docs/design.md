@@ -92,10 +92,13 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   (rad), tracked by the PD drives. ML-Agents clips the network output to [-3, 3] and
   divides it by 3, so this is Unitree's 0.25 rad per unit of network output. Physics runs
   at 100 Hz (Unitree uses 200 Hz) and the policy decides every second step, at 50 Hz.
-- **Reward:** weighted sum of Unitree's H1 terms: following the velocity target, stepping
-  to the clock, a set swing height, no foot slip, an upright pelvis at the right height,
-  smooth actions, staying away from joint limits, hips and knees off the ground, and an
-  alive bonus.
+- **Reward:** weighted sum of Unitree's H1 terms, with their weights: following the
+  velocity target, stepping to the clock, a set swing height, no foot slip, an upright
+  pelvis at the right height, smooth motion, staying away from joint limits, hips and
+  knees off the ground, and an alive bonus. As in Unitree's training, the weights are
+  rates per second (the sum is multiplied by the 0.02 s decision period) and a negative
+  total becomes zero, so ending the episode early never pays off. The action rate weight
+  is 9 times Unitree's, because our actions are the network output divided by 3.
 - **Episode end (fail):** the pelvis touches the ground, or it leans more than 0.8 rad
   sideways or 1.0 rad forwards or backwards. Episodes last 20 s.
 - Each reward term and termination condition is a ScriptableObject asset holding its

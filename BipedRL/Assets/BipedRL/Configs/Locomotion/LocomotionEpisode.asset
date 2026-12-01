@@ -12,7 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bd652d6c2a80094a84310ddec6eb165, type: 3}
   m_Name: LocomotionEpisode
   m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Agents.EpisodeConfig
-  rewardTerms: []
+  rewardTerms:
+  - {fileID: 11400000, guid: b4cbfc7551c4a664f89239ac6c8896fd, type: 2}
+  - {fileID: 11400000, guid: 3c6a35c865c98674190a5ff3af6f8b15, type: 2}
+  - {fileID: 11400000, guid: 99be63701c5ee974ea9abd4a17db7307, type: 2}
+  - {fileID: 11400000, guid: 54a9979c38ff3aa47b11672136c6e8b5, type: 2}
+  - {fileID: 11400000, guid: bc3959bbb94f15e4b8a22db3e6c93fd2, type: 2}
+  - {fileID: 11400000, guid: a824e7b4b233e504395bfd1327592db8, type: 2}
+  - {fileID: 11400000, guid: 4000894690eb4cc4193a359f22235fac, type: 2}
+  - {fileID: 11400000, guid: 240123d3ec04b5a42b14bbd6bcbfe765, type: 2}
+  - {fileID: 11400000, guid: 44b45b4fec50b49459ea091e172e6c09, type: 2}
+  - {fileID: 11400000, guid: 30bff53c6938e2341b5b20f6c329b1ee, type: 2}
+  - {fileID: 11400000, guid: 34ccbf993a78f1045ad03fe5ac6c2c2c, type: 2}
+  - {fileID: 11400000, guid: 2bce88bb4bd835443bb2bd6ece04858b, type: 2}
+  - {fileID: 11400000, guid: bbbec4af2af823c41b2d08ff87536ef6, type: 2}
+  - {fileID: 11400000, guid: ab7b29392cc7d17418f1726cc78b8eee, type: 2}
+  - {fileID: 11400000, guid: 8873a4e7399711f4793565615e30ea33, type: 2}
   terminationConditions:
   - {fileID: 11400000, guid: 5c0d247184e2d2f4da6dbc6d31a1e513, type: 2}
   - {fileID: 11400000, guid: 5cef996b54273f64e94fdec38f3d9724, type: 2}
+  onlyPositiveReward: 1
