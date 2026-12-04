@@ -16,7 +16,8 @@ architecture. How we work on the repository is described in
   block on top of the pelvis with their **real mass** (about 24.5 kg out of a total of
   about 51.7 kg), so the dynamics stay close to the real robot.
 - **Geometry:** primitive colliders and visuals (capsules and boxes). The real meshes
-  may be added later as visuals only.
+  may be added later as visuals only. The foot box is as wide as the real sole (3 cm),
+  not as the wider ankle above it, so it gives no extra sideways support.
 
 ## Import
 
@@ -38,6 +39,10 @@ that must be removed.
 - `ArticulationBody` (PhysX reduced coordinates): exact joints that do not stretch,
   and direct mapping from the URDF.
 - Floating root, PD drives with `forceLimit` equal to the URDF effort limit.
+- No joint friction and no body damping: Unity adds some to every new ArticulationBody,
+  but the URDF and Unitree's training have none.
+- Physics as in Unitree's training: 5 ms steps (200 Hz) with the TGS solver, 4 solver
+  iterations, a bounce threshold of 0.5 m/s and a maximum depenetration speed of 1 m/s.
 - Reference gains from Unitree's H1 configuration: stiffness hip 150, knee 200,
   ankle 40; damping hip 2, knee 4, ankle 2.
 - Default standing pose (rad): hip pitch -0.1, knee 0.3, ankle -0.2, others 0.
@@ -90,8 +95,8 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   No world positions or other information a real robot would not have.
 - **Actions (10, continuous in [-1, 1]):** joint target = default angle + 0.75 · action
   (rad), tracked by the PD drives. ML-Agents clips the network output to [-3, 3] and
-  divides it by 3, so this is Unitree's 0.25 rad per unit of network output. Physics runs
-  at 100 Hz (Unitree uses 200 Hz) and the policy decides every second step, at 50 Hz.
+  divides it by 3, so this is Unitree's 0.25 rad per unit of network output. The policy
+  decides every fourth physics step, at 50 Hz.
 - **Reward:** weighted sum of Unitree's H1 terms, with their weights: following the
   velocity target, stepping to the clock, a set swing height, no foot slip, an upright
   pelvis at the right height, smooth motion, staying away from joint limits, hips and
@@ -99,6 +104,10 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   rates per second (the sum is multiplied by the 0.02 s decision period) and a negative
   total becomes zero, so ending the episode early never pays off. The action rate weight
   is 9 times Unitree's, because our actions are the network output divided by 3.
+  Each action is scored, and the episode end checked, on the state it leads to: after
+  the physics steps until the next decision, not when it is chosen.
+- **Contacts:** as in Unitree's training, a body touches the ground when its contact force
+  is above 1 N.
 - **Episode end (fail):** the pelvis touches the ground, or it leans more than 0.8 rad
   sideways or 1.0 rad forwards or backwards. Episodes last 20 s.
 - Each reward term and termination condition is a ScriptableObject asset holding its
@@ -113,14 +122,28 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   - every episode draws a robot friction in [0.1, 1.25] and an added pelvis mass in
     [-1, 3] kg. A contact averages the robot's and the ground's friction, which is 1, as
     Isaac Gym does in Unitree's training, so the contact friction is in [0.55, 1.125];
-  - a push every 5 s sets the pelvis horizontal velocity to a random value of up to
-    1.5 m/s per axis;
+  - a push when the episode starts and every 5 s after it sets the pelvis horizontal
+    velocity to a random value of up to 1.5 m/s per axis;
   - the policy observes the IMU and joint readings with uniform noise of up to 0.2 rad/s
     (angular velocity), 0.05 (gravity), 0.01 rad (joint angles) and 1.5 rad/s (joint
     velocities). The rewards use the exact state.
 
   The ranges live in ScriptableObjects (`DomainRandomization`, `PushSettings`,
   `SensorNoise`); the game uses its own push settings.
+- **Known differences with Unitree's PPO (rsl_rl).** ML-Agents cannot reproduce these
+  without changing its trainer, so we keep them:
+  - Unitree's critic also sees the exact pelvis velocity; ours sees the same noisy
+    observations as the policy;
+  - no gradient clipping (Unitree clips the gradient norm to 1) and a constant learning
+    rate (Unitree adapts it to the KL divergence);
+  - the network applies a 32-unit layer before the LSTM, with Swish, while Unitree's
+    applies the LSTM first and then a 32-unit layer with ELU; the initial action noise is
+    1.0 instead of 0.8;
+  - the network output is clipped to [-3, 3], so a joint target is at most 0.75 rad from
+    the default pose (Unitree's clip is far wider);
+  - 64 robots instead of 4096, all starting their episodes together;
+  - the joints use PhysX's implicit PD drive instead of an explicit torque recomputed every
+    step.
 
 ## Game loop
 
