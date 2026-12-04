@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BipedRL.Robot;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
@@ -34,7 +35,11 @@ namespace BipedRL.Agents
 
         [SerializeField] private EpisodeConfig episodeConfig;
 
+        [Tooltip("Noise added to the readings the policy observes. Leave empty for exact readings.")]
+        [SerializeField] private SensorNoise sensorNoise;
+
         private RobotBody robot;
+        private ISensorReadings sensors;
         private IVelocityTargetSource targetSource;
         private readonly GaitClock gait = new GaitClock();
         private VelocityTarget target;
@@ -54,9 +59,10 @@ namespace BipedRL.Agents
         }
 
         /// <summary>Used by editor tools that create agent prefabs.</summary>
-        public void Configure(EpisodeConfig config)
+        public void Configure(EpisodeConfig config, SensorNoise noise)
         {
             episodeConfig = config;
+            sensorNoise = noise;
         }
 
         // Called from OnEnable, possibly before the robot's Awake, so it only uses the
@@ -100,20 +106,26 @@ namespace BipedRL.Agents
             gait.Update(episodeTime);
             target = targetSource.GetTarget(state, episodeTime);
 
-            sensor.AddObservation(state.BaseAngularVelocity * AngularVelocityScale);
-            sensor.AddObservation(state.ProjectedGravity);
+            // The robot refills the same state on every read, so it is wrapped only once.
+            sensors ??= sensorNoise != null ? new NoisySensorReadings(state, sensorNoise) : state;
+
+            sensor.AddObservation(sensors.BaseAngularVelocity * AngularVelocityScale);
+            sensor.AddObservation(sensors.ProjectedGravity);
             sensor.AddObservation(target.Forward * LinearVelocityScale);
             sensor.AddObservation(target.Sideways * LinearVelocityScale);
             sensor.AddObservation(target.YawRate * AngularVelocityScale);
 
+            // Read once: each read of noisy readings draws new noise.
+            IReadOnlyList<float> jointPositions = sensors.JointPositions;
             for (int joint = 0; joint < robot.JointCount; joint++)
             {
-                sensor.AddObservation(state.JointPositions[joint] - robot.DefaultJointAngles[joint]);
+                sensor.AddObservation(jointPositions[joint] - robot.DefaultJointAngles[joint]);
             }
 
+            IReadOnlyList<float> jointVelocities = sensors.JointVelocities;
             for (int joint = 0; joint < robot.JointCount; joint++)
             {
-                sensor.AddObservation(state.JointVelocities[joint] * JointVelocityScale);
+                sensor.AddObservation(jointVelocities[joint] * JointVelocityScale);
             }
 
             // The new action is not chosen yet, so these are the ones from the last decision.

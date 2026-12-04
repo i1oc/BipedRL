@@ -55,7 +55,7 @@ namespace BipedRL.Editor.Agents
 
                 // The agent first: the Decision Requester requires an Agent on the same object.
                 var agent = root.AddComponent<LocomotionAgent>();
-                agent.Configure(episode);
+                agent.Configure(episode, LoadOrCreate<SensorNoise>());
                 agent.MaxStep = Mathf.RoundToInt(EpisodeSeconds / Time.fixedDeltaTime);
 
                 var behavior = root.GetComponent<BehaviorParameters>();
