@@ -104,9 +104,22 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
 - Each reward term and termination condition is a ScriptableObject asset holding its
   weight or threshold, and an episode configuration asset lists the ones in use, so each
   level or training stage can combine them differently.
-- **Robustness, as in Unitree's training:** random ground friction and added pelvis mass
-  per episode, noise on the observations, and a push every 5 s that sets the pelvis
-  horizontal velocity to a random value of up to 1.5 m/s per axis.
+- **Robustness, as in Unitree's training.** Without disturbances, standing still with the
+  feet planted is the safest way to collect the reward, and a first 67M-step run learned
+  exactly that: it never stepped, not even when asked to walk. So the robot is disturbed
+  from the first step:
+  - every episode starts with a random pelvis velocity (up to 0.5 m/s and 0.5 rad/s per
+    axis) and each joint at its default angle times a factor in [0.5, 1.5];
+  - every episode draws a ground friction in [0.1, 1.25] and an added pelvis mass in
+    [-1, 3] kg. The robot's friction multiplies the ground's, which is 1 as in Unitree's;
+  - a push every 5 s sets the pelvis horizontal velocity to a random value of up to
+    1.5 m/s per axis;
+  - the policy observes the IMU and joint readings with uniform noise of up to 0.2 rad/s
+    (angular velocity), 0.05 (gravity), 0.01 rad (joint angles) and 1.5 rad/s (joint
+    velocities). The rewards use the exact state.
+
+  The ranges live in ScriptableObjects (`DomainRandomization`, `PushSettings`,
+  `SensorNoise`); the game uses its own push settings.
 
 ## Game loop
 
@@ -124,13 +137,13 @@ Only patterns that solve a real problem here. Every pattern used appears in the 
 | Pattern | Where | Why |
 |---|---|---|
 | **State** | Game loop: MainMenu → Ready → Running → Won / Failed → Restart or Menu | The closed loop needs explicit states and transitions instead of boolean flags |
-| **Observer** (C# events) | `RobotFell`, `PushApplied`, `LevelWon`, `LevelFailed`, `StateChanged` → HUD and UI | The simulation never references the UI (SRP, DIP) |
+| **Observer** (C# events) | `RobotFell`, `PushApplied`, `LevelWon`, `LevelFailed`, `StateChanged` → HUD and UI; `EpisodeStarted` → training randomizer and pusher | The simulation never references the UI, and the agent never references the training tools (SRP, DIP) |
 | **Strategy** | `IRewardTerm` (velocity tracking, gait contact, height, action rate…), `ITerminationCondition` (pelvis contact, lean limit), `IVelocityTargetSource` (random for training, fixed for level 1, towards the goal for level 2); later `IPathfinder` | Each level composes its own list and target source; new terms do not modify the agent (OCP) |
 | **Facade** | `RobotBody` over `ArticulationBody` | Hides root teleporting, DOF indices and degree/radian conversions behind `SetJointTargets`, `ResetPose` and `ReadState` (Law of Demeter) |
 | **Factory** | URDF importer: one joint builder per URDF joint type | New joint types are new classes, not new `if` branches |
 | **Command** | Input System actions (Push, Restart, Pause); a push is a command object used by the player and by the random perturbator | Decouples input from the actions it triggers |
+| **Decorator** | `NoisySensorReadings` wraps the robot's `ISensorReadings` | Adds sensor noise to what the policy observes without changing the robot or the rewards |
 
 - **Singleton is avoided** on purpose: a bootstrap object creates and wires the
   dependencies explicitly.
 - **Bridge and Flyweight are not used:** no problem in this project calls for them.
-- **Decorator** only if sensor noise is added for robustness (wrapping sensors).
