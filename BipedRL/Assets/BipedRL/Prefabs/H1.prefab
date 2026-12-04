@@ -83,9 +83,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: -0.00319, y: -0.00009, z: -0.0058}
   m_InertiaTensor: {x: 0.002253245, y: 0.0024326371, z: 0.0020549176}
   m_InertiaRotation: {x: 0.003778352, y: -0.08254183, z: 0.020564983, w: 0.9963682}
@@ -198,9 +198,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: -0.0016742531, y: 0.17464396, z: 0.009749404}
   m_InertiaTensor: {x: 0.9607331, y: 0.53794974, z: 1.3280696}
   m_InertiaRotation: {x: -0.010999523, y: 0.000077598845, z: 0.0025970729, w: 0.9999361}
@@ -534,9 +534,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: 0.0001, y: 0.0072000003, z: -0.04923}
   m_InertiaTensor: {x: 0.0030449359, y: 0.0018920123, z: 0.0029688515}
   m_InertiaRotation: {x: 0.3199514, y: -0.039118975, z: -0.009966128, w: 0.94657356}
@@ -831,9 +831,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: -0.0001, y: 0.0072000003, z: -0.04923}
   m_InertiaTensor: {x: 0.0030449359, y: 0.0018920123, z: 0.0029688515}
   m_InertiaRotation: {x: 0.3199514, y: 0.039118975, z: 0.009966128, w: 0.94657356}
@@ -944,9 +944,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: -0.02346, y: -0.08193, z: 0.00746}
   m_InertiaTensor: {x: 0.082145676, y: 0.0051090913, z: 0.08295033}
   m_InertiaRotation: {x: -0.016985377, y: -0.19238317, z: 0.051352236, w: 0.9798281}
@@ -1056,9 +1056,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: -0.045609, z: 0.048568}
   m_InertiaTensor: {x: 0.01, y: 0.009857, z: 0.010143}
   m_InertiaRotation: {x: -0.38268343, y: 0, z: 0, w: 0.92387956}
@@ -1396,9 +1396,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: 0.00319, y: -0.00009, z: -0.0058}
   m_InertiaTensor: {x: 0.002253245, y: 0.0024326371, z: 0.0020549176}
   m_InertiaRotation: {x: 0.003778352, y: 0.08254183, z: -0.020564983, w: 0.9963682}
@@ -1508,9 +1508,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: 0, y: -0.045609, z: 0.048568}
   m_InertiaTensor: {x: 0.01, y: 0.009857, z: 0.010143}
   m_InertiaRotation: {x: -0.38268343, y: 0, z: 0, w: 0.92387956}
@@ -1735,9 +1735,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: -0.00512, y: -0.1384, z: -0.00136}
   m_InertiaTensor: {x: 0.012523701, y: 0.0019428049, z: 0.012310393}
   m_InertiaRotation: {x: -0.053637393, y: 0.10728274, z: 0.005233084, w: 0.99276686}
@@ -1848,9 +1848,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: 0.00512, y: -0.1384, z: -0.00136}
   m_InertiaTensor: {x: 0.012523701, y: 0.0019428049, z: 0.012310393}
   m_InertiaRotation: {x: -0.053637393, y: -0.10728274, z: -0.005233084, w: 0.99276686}
@@ -2073,9 +2073,9 @@ ArticulationBody:
     target: 0
     targetVelocity: 0
     driveType: 0
-  m_LinearDamping: 0.05
-  m_AngularDamping: 0.05
-  m_JointFriction: 0.05
+  m_LinearDamping: 0
+  m_AngularDamping: 0
+  m_JointFriction: 0
   m_CenterOfMass: {x: 0.02346, y: -0.08193, z: 0.00746}
   m_InertiaTensor: {x: 0.082145676, y: 0.0051090913, z: 0.08295033}
   m_InertiaRotation: {x: -0.016985377, y: 0.19238317, z: -0.051352236, w: 0.9798281}
