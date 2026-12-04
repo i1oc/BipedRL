@@ -205,11 +205,13 @@ namespace BipedRL.Robot
         }
 
         /// <summary>
-        /// Gives the pelvis an instantaneous push, in N·s and world coordinates.
+        /// Sets the horizontal velocity of the pelvis at once, in m/s and world coordinates.
+        /// The vertical component of <paramref name="velocity"/> is ignored, and the vertical
+        /// and turning velocities are kept.
         /// </summary>
-        public void ApplyPush(Vector3 impulse)
+        public void SetHorizontalBaseVelocity(Vector3 velocity)
         {
-            rootBody.AddForce(impulse, ForceMode.Impulse);
+            rootBody.linearVelocity = new Vector3(velocity.x, rootBody.linearVelocity.y, velocity.z);
         }
 
         /// <summary>
