@@ -46,6 +46,8 @@ namespace BipedRL.Robot
         private float[] upperLimits;
         private RobotState state;
         private float groundHeight;
+        private float pelvisMass;
+        private PhysicsMaterial frictionMaterial;
 
         public int JointCount => joints.Length;
         public int FootCount => feet.Length;
@@ -103,6 +105,7 @@ namespace BipedRL.Robot
 
             // The prefab root stays on the ground; only the articulation moves.
             groundHeight = transform.position.y;
+            pelvisMass = rootBody.mass;
         }
 
         /// <summary>Sets the drive target of every joint, in radians.</summary>
@@ -143,6 +146,62 @@ namespace BipedRL.Robot
             rootBody.SetJointVelocities(velocityBuffer);
 
             SetJointTargets(defaultAngles);
+        }
+
+        /// <summary>
+        /// Moves every joint to the given angle at once, in radians, without changing its
+        /// drive target. Used right after <see cref="ResetPose"/> to start from another pose.
+        /// </summary>
+        public void SetJointAngles(IReadOnlyList<float> angles)
+        {
+            if (angles.Count != joints.Length)
+            {
+                throw new ArgumentException($"Expected {joints.Length} joint angles, got {angles.Count}.", nameof(angles));
+            }
+
+            rootBody.GetJointPositions(positionBuffer);
+            WriteJointValues(angles, positionBuffer);
+            rootBody.SetJointPositions(positionBuffer);
+        }
+
+        /// <summary>Sets the pelvis velocity at once, in world coordinates (m/s and rad/s).</summary>
+        public void SetBaseVelocity(Vector3 linear, Vector3 angular)
+        {
+            rootBody.linearVelocity = linear;
+            rootBody.angularVelocity = angular;
+        }
+
+        /// <summary>
+        /// Sets the friction between the robot and the ground. It multiplies the ground's own
+        /// friction, so on a ground with friction 1 it is the friction of the contact.
+        /// </summary>
+        public void SetFriction(float friction)
+        {
+            // Created on first use, so a robot that is never randomized keeps its colliders as built.
+            if (frictionMaterial == null)
+            {
+                frictionMaterial = new PhysicsMaterial($"{name} friction")
+                {
+                    frictionCombine = PhysicsMaterialCombine.Multiply
+                };
+
+                foreach (Collider body in GetComponentsInChildren<Collider>(true))
+                {
+                    body.sharedMaterial = frictionMaterial;
+                }
+            }
+
+            frictionMaterial.staticFriction = friction;
+            frictionMaterial.dynamicFriction = friction;
+        }
+
+        /// <summary>
+        /// Adds mass to the pelvis, in kg (negative removes it), on top of its built mass. Each
+        /// call replaces the previous one.
+        /// </summary>
+        public void SetAddedPelvisMass(float mass)
+        {
+            rootBody.mass = pelvisMass + mass;
         }
 
         /// <summary>

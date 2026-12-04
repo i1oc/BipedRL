@@ -50,6 +50,12 @@ namespace BipedRL.Agents
         private StepContext step;
 
         /// <summary>
+        /// Observer pattern: raised when an episode starts, after the robot is back in its
+        /// default pose, so training tools can change the start without the agent knowing them.
+        /// </summary>
+        public event Action EpisodeStarted;
+
+        /// <summary>
         /// Size of the observation vector: base angular velocity and gravity (6), velocity
         /// target (3), joint positions, velocities and previous actions, and the clock (2).
         /// </summary>
@@ -97,6 +103,7 @@ namespace BipedRL.Agents
             Array.Clear(previousActions, 0, previousActions.Length);
             Array.Clear(previousJointVelocities, 0, previousJointVelocities.Length);
             targetSource.Restart();
+            EpisodeStarted?.Invoke();
         }
 
         public override void CollectObservations(VectorSensor sensor)
