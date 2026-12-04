@@ -20,7 +20,10 @@ namespace BipedRL.Agents
     /// </summary>
     // No RequireComponent for the DecisionRequester: it requires an Agent itself, so adding
     // this agent would first add a plain Agent. The configuration check reports it instead.
+    // The execution order runs FixedUpdate before the Academy steps (order 0), so each action
+    // is scored before the next decision is asked for.
     [RequireComponent(typeof(BehaviorParameters))]
+    [DefaultExecutionOrder(-50)]
     public sealed class LocomotionAgent : Agent
     {
         // Trained policies depend on these values: changing any of them makes every
@@ -48,6 +51,10 @@ namespace BipedRL.Agents
         private float[] previousJointVelocities;
         private float[] jointTargets;
         private StepContext step;
+        private int decisionPeriod = 1;
+
+        // Physics steps simulated since the last action, or -1 while no action waits to be scored.
+        private int stepsSinceAction = -1;
 
         /// <summary>
         /// Observer pattern: raised when an episode starts, after the robot is back in its
@@ -102,6 +109,7 @@ namespace BipedRL.Agents
             Array.Clear(actions, 0, actions.Length);
             Array.Clear(previousActions, 0, previousActions.Length);
             Array.Clear(previousJointVelocities, 0, previousJointVelocities.Length);
+            stepsSinceAction = -1;
             targetSource.Restart();
             EpisodeStarted?.Invoke();
         }
@@ -154,7 +162,31 @@ namespace BipedRL.Agents
             }
 
             robot.SetJointTargets(jointTargets);
+            stepsSinceAction = 0;
+        }
 
+        // As in Unitree's training, an action is scored on the state it leads to, once the
+        // physics has simulated it until the next decision. Scoring the state at the moment
+        // of the action would credit it with the result of the previous one.
+        private void FixedUpdate()
+        {
+            if (stepsSinceAction < 0)
+            {
+                return;
+            }
+
+            stepsSinceAction++;
+            if (stepsSinceAction < decisionPeriod)
+            {
+                return;
+            }
+
+            stepsSinceAction = -1;
+            ScoreLastAction();
+        }
+
+        private void ScoreLastAction()
+        {
             RobotState state = robot.ReadState();
             step.Update(state, target);
 
@@ -204,14 +236,16 @@ namespace BipedRL.Agents
                 return;
             }
 
+            decisionPeriod = requester.DecisionPeriod;
+
             if (!Mathf.Approximately(requester.DecisionPeriod * Time.fixedDeltaTime, PolicyPeriod))
             {
                 Debug.LogError($"{name}: the policy must decide every {PolicyPeriod} s, but Decision Period " +
                                $"{requester.DecisionPeriod} x Fixed Timestep {Time.fixedDeltaTime} gives a different period.", this);
             }
 
-            // Repeating the action between decisions would evaluate the rewards twice per
-            // decision; the drives already hold their targets on their own.
+            // Repeating the action every physics step would restart the wait for its result,
+            // so it would never be scored; the drives already hold their targets on their own.
             if (requester.TakeActionsBetweenDecisions)
             {
                 Debug.LogError($"{name}: untick Take Actions Between Decisions in the Decision Requester.", this);
