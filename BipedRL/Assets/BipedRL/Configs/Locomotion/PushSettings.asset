@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Pushes.PushSettings
   interval: 5
   maxSpeed: 1.5
+  pushAtStart: 1

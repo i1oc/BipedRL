@@ -9,9 +9,12 @@ namespace BipedRL.Pushes
     [CreateAssetMenu(fileName = "PushSettings", menuName = "BipedRL/Push Settings")]
     public sealed class PushSettings : ScriptableObject
     {
-        [Tooltip("Time between two pushes, in seconds. The first push comes this long after the episode starts.")]
+        [Tooltip("Time between two pushes, in seconds.")]
         [Min(0.1f)]
         [SerializeField] private float interval = 5f;
+
+        [Tooltip("Push as soon as the episode starts, as Unitree's training does. Otherwise the first push comes one interval later.")]
+        [SerializeField] private bool pushAtStart = true;
 
         [Tooltip("Largest pelvis speed a push sets along each horizontal axis, in m/s.")]
         [Min(0f)]
@@ -19,5 +22,6 @@ namespace BipedRL.Pushes
 
         public float Interval => interval;
         public float MaxSpeed => maxSpeed;
+        public bool PushAtStart => pushAtStart;
     }
 }

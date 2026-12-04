@@ -9,7 +9,7 @@ namespace BipedRL.Pushes
     /// <summary>
     /// Pushes the robot at a fixed interval counted from the start of each episode, as in
     /// Unitree's training: each push sets the pelvis horizontal velocity to a random value of
-    /// up to the maximum speed along each axis. Every push is raised as an event for the HUD
+    /// up to the maximum speed along each axis. Unitree also pushes when an episode starts. Every push is raised as an event for the HUD
     /// and the level.
     /// </summary>
     [RequireComponent(typeof(LocomotionAgent))]
@@ -74,9 +74,11 @@ namespace BipedRL.Pushes
             PushApplied?.Invoke(push);
         }
 
+        // A push at the start waits for the next physics step, so it comes after the start
+        // velocity that other listeners of the episode start may set.
         private void Restart()
         {
-            timeSincePush = 0f;
+            timeSincePush = settings.PushAtStart ? settings.Interval : 0f;
         }
     }
 }
