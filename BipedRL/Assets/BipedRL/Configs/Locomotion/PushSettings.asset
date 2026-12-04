@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 269b80c897c32e24ab1bdd98a0f45c83, type: 3}
   m_Name: PushSettings
   m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Pushes.PushSettings
-  minInterval: 3
-  maxInterval: 5
-  defaultStrength: 25
+  interval: 5
+  maxSpeed: 1.5

@@ -10,7 +10,7 @@ namespace BipedRL.Robot
     /// <see cref="RobotBody.JointNames"/>. <see cref="RobotBody"/> refills the same instance
     /// on every read, so no memory is allocated during training.
     /// </summary>
-    public sealed class RobotState
+    public sealed class RobotState : ISensorReadings
     {
         private readonly float[] jointPositions;
         private readonly float[] jointVelocities;

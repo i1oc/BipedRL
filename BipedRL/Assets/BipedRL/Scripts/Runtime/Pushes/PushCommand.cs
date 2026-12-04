@@ -5,25 +5,27 @@ using UnityEngine;
 namespace BipedRL.Pushes
 {
     /// <summary>
-    /// A push on a robot's pelvis. The same command is used by the random perturbator and by
-    /// the player, and listeners of a push can read its impulse.
+    /// A push on a robot's pelvis. As in Unitree's training, a push sets the pelvis horizontal
+    /// velocity instead of adding a force, so its effect does not depend on the robot's mass.
+    /// The same command is used by the random perturbator and by the player, and listeners of a
+    /// push can read its velocity.
     /// </summary>
     public sealed class PushCommand : ICommand
     {
         private readonly RobotBody robot;
 
-        /// <summary>Impulse in world coordinates, in N·s.</summary>
-        public Vector3 Impulse { get; }
+        /// <summary>Horizontal velocity the pelvis gets, in m/s and world coordinates.</summary>
+        public Vector3 Velocity { get; }
 
-        public PushCommand(RobotBody robot, Vector3 impulse)
+        public PushCommand(RobotBody robot, Vector3 velocity)
         {
             this.robot = robot;
-            Impulse = impulse;
+            Velocity = velocity;
         }
 
         public void Execute()
         {
-            robot.ApplyPush(Impulse);
+            robot.SetHorizontalBaseVelocity(Velocity);
         }
     }
 }

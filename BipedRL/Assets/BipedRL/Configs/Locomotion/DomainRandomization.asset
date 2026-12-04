@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5431874c2c14b07bbc9b4e8d40ba04c, type: 3}
+  m_Name: DomainRandomization
+  m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Training.DomainRandomization
+  minFriction: 0.1
+  maxFriction: 1.25
+  minAddedMass: -1
+  maxAddedMass: 3
+  maxStartSpeed: 0.5
+  maxStartTurnRate: 0.5
+  minJointScale: 0.5
+  maxJointScale: 1.5

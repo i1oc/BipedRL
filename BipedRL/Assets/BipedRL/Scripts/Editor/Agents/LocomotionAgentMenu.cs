@@ -1,7 +1,9 @@
 using System;
 using BipedRL.Agents;
 using BipedRL.Editor.RobotBuilding;
+using BipedRL.Pushes;
 using BipedRL.Robot;
+using BipedRL.Training;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
@@ -13,8 +15,8 @@ namespace BipedRL.Editor.Agents
     /// <summary>
     /// Editor menu that creates the locomotion agent prefab around the H1 prefab, with its
     /// episode configuration and the assets it uses. It can be run again: the episode then
-    /// lists the current reward terms and conditions, while assets that already exist keep
-    /// their tuned values and an existing prefab is left as it is.
+    /// lists the current reward terms and conditions, an existing prefab gets any missing
+    /// training robustness component, and assets that already exist keep their tuned values.
     /// </summary>
     public static class LocomotionAgentMenu
     {
@@ -36,7 +38,7 @@ namespace BipedRL.Editor.Agents
 
             if (AssetDatabase.LoadAssetAtPath<GameObject>(H1AssetPaths.LocomotionAgentPrefab) != null)
             {
-                Debug.Log($"{H1AssetPaths.LocomotionAgentPrefab} already exists and was left as it is.");
+                UpdateTrainingRobustness(episode);
                 return;
             }
 
@@ -55,7 +57,6 @@ namespace BipedRL.Editor.Agents
 
                 // The agent first: the Decision Requester requires an Agent on the same object.
                 var agent = root.AddComponent<LocomotionAgent>();
-                agent.Configure(episode);
                 agent.MaxStep = Mathf.RoundToInt(EpisodeSeconds / Time.fixedDeltaTime);
 
                 var behavior = root.GetComponent<BehaviorParameters>();
@@ -68,6 +69,7 @@ namespace BipedRL.Editor.Agents
                 requester.TakeActionsBetweenDecisions = false;
 
                 root.AddComponent<RandomVelocityTargets>().Configure(ranges);
+                AddTrainingRobustness(root, episode);
 
                 PrefabUtility.SaveAsPrefabAsset(root, H1AssetPaths.LocomotionAgentPrefab);
                 Debug.Log($"Created {H1AssetPaths.LocomotionAgentPrefab}.");
@@ -76,6 +78,38 @@ namespace BipedRL.Editor.Agents
             {
                 UnityEngine.Object.DestroyImmediate(root);
             }
+        }
+
+        // A prefab made before the robustness settings existed gets them without being
+        // rebuilt, so the scenes that use it keep their reference.
+        private static void UpdateTrainingRobustness(EpisodeConfig episode)
+        {
+            string path = H1AssetPaths.LocomotionAgentPrefab;
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                AddTrainingRobustness(root, episode);
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+                Debug.Log($"Updated the training robustness components of {path}.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        // Unitree's robustness settings: observation noise, a random start, friction and
+        // pelvis mass in every episode, and pushes. The assets keep their tuned values.
+        private static void AddTrainingRobustness(GameObject root, EpisodeConfig episode)
+        {
+            root.GetComponent<LocomotionAgent>().Configure(episode, LoadOrCreate<SensorNoise>());
+            GetOrAdd<DomainRandomizer>(root).Configure(LoadOrCreate<DomainRandomization>());
+            GetOrAdd<RandomPusher>(root).Configure(LoadOrCreate<PushSettings>());
+        }
+
+        private static T GetOrAdd<T>(GameObject root) where T : Component
+        {
+            return root.TryGetComponent(out T component) ? component : root.AddComponent<T>();
         }
 
         private static EpisodeConfig UpdateEpisodeConfig()
