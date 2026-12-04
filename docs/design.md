@@ -110,8 +110,9 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   from the first step:
   - every episode starts with a random pelvis velocity (up to 0.5 m/s and 0.5 rad/s per
     axis) and each joint at its default angle times a factor in [0.5, 1.5];
-  - every episode draws a ground friction in [0.1, 1.25] and an added pelvis mass in
-    [-1, 3] kg. The robot's friction multiplies the ground's, which is 1 as in Unitree's;
+  - every episode draws a robot friction in [0.1, 1.25] and an added pelvis mass in
+    [-1, 3] kg. A contact averages the robot's and the ground's friction, which is 1, as
+    Isaac Gym does in Unitree's training, so the contact friction is in [0.55, 1.125];
   - a push every 5 s sets the pelvis horizontal velocity to a random value of up to
     1.5 m/s per axis;
   - the policy observes the IMU and joint readings with uniform noise of up to 0.2 rad/s

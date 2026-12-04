@@ -7,7 +7,7 @@ namespace BipedRL.Training
 {
     /// <summary>
     /// Changes the robot at the start of every training episode, as in Unitree's training:
-    /// ground friction, pelvis mass, start velocity and start pose. It listens to the agent's
+    /// robot friction, pelvis mass, start velocity and start pose. It listens to the agent's
     /// <see cref="LocomotionAgent.EpisodeStarted"/> event, so the agent does not know it exists
     /// and the game simply leaves this component out.
     /// </summary>
