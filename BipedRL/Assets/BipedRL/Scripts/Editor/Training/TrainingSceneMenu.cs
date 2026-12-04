@@ -18,6 +18,7 @@ namespace BipedRL.Editor.Training
     {
         private const string ScenesFolder = "Assets/BipedRL/Scenes/Training";
         private const string LocomotionScenePath = ScenesFolder + "/LocomotionTraining.unity";
+        private const string GroundMaterialPath = H1AssetPaths.ConfigsFolder + "/Ground.physicMaterial";
 
         [MenuItem("BipedRL/Training/Create Locomotion Training Scene")]
         private static void CreateLocomotionTrainingScene()
@@ -46,6 +47,7 @@ namespace BipedRL.Editor.Training
             // A 20 m x 20 m ground holds the default 4 x 4 grid of robots 4 m apart.
             GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.name = "Ground";
+            ground.GetComponent<Collider>().sharedMaterial = LoadOrCreateGroundMaterial();
             ground.transform.localScale = new Vector3(2f, 1f, 2f);
 
             new GameObject("AgentSpawner").AddComponent<AgentGridSpawner>().Configure(agentPrefab);
@@ -56,6 +58,22 @@ namespace BipedRL.Editor.Training
             RobotSettingsAssets.EnsureFolder(ScenesFolder);
             EditorSceneManager.SaveScene(scene, LocomotionScenePath);
             Debug.Log($"Created {LocomotionScenePath}.");
+        }
+
+        // Unitree's ground has friction 1. The robot's friction multiplies it, so the friction
+        // drawn for each episode is the friction of the contact.
+        private static PhysicsMaterial LoadOrCreateGroundMaterial()
+        {
+            var material = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(GroundMaterialPath);
+            if (material != null)
+            {
+                return material;
+            }
+
+            material = new PhysicsMaterial("Ground") { staticFriction = 1f, dynamicFriction = 1f };
+            AssetDatabase.CreateAsset(material, GroundMaterialPath);
+            Debug.Log($"Created {GroundMaterialPath}.");
+            return material;
         }
     }
 }
