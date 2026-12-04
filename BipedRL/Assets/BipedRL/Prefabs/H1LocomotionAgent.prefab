@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 6666472737433626105}
   - component: {fileID: 8599374224894935166}
   - component: {fileID: 3564125684240063447}
+  - component: {fileID: 7134294362107415012}
+  - component: {fileID: 1170692548237574698}
   m_Layer: 0
   m_Name: H1LocomotionAgent
   m_TagString: Untagged
@@ -84,6 +86,7 @@ MonoBehaviour:
   hasUpgradedFromAgentParameters: 1
   MaxStep: 2000
   episodeConfig: {fileID: 11400000, guid: 3e260e916f46acf42a113190da8c9111, type: 2}
+  sensorNoise: {fileID: 11400000, guid: 78d8ce89b79fd82498464426e248696b, type: 2}
 --- !u!114 &8599374224894935166
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,6 +115,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Agents.RandomVelocityTargets
   ranges: {fileID: 11400000, guid: 76f00efb80f56474ca8c999f61134f8f, type: 2}
+--- !u!114 &7134294362107415012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458996428057506756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b74f91f28614672ad7a52fdc8574913, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Training.DomainRandomizer
+  ranges: {fileID: 11400000, guid: 8c31472cfbd26084197ac31792404874, type: 2}
+--- !u!114 &1170692548237574698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458996428057506756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4e83bc16474c934aa3af28dcce229ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Pushes.RandomPusher
+  settings: {fileID: 11400000, guid: c7ff58bd0693b944b8a7c8984be6ee12, type: 2}
 --- !u!1001 &1208744139403820569
 PrefabInstance:
   m_ObjectHideFlags: 0
