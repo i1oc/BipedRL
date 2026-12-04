@@ -120,7 +120,7 @@ what it needs, which keeps the dependencies visible.
 ## 4. User stories
 
 Each story is split into tasks, which are the GitHub issues of the repository. Done tasks
-are marked.
+are marked "(done)".
 
 ### Milestone 1: stand and resist pushes
 
@@ -128,16 +128,16 @@ are marked.
 real Unitree H1, so that what I watch is a believable simulation.
 - Acceptance: the masses, joint limits, torques and gains come from Unitree's files; the
   robot holds its standing pose without a policy.
-- Tasks: [x] #9 parse URDF files · [x] #10 build the H1 in the editor · [x] #11 robot
-  facade · [x] #17 robot sensors.
+- Tasks: #9 parse URDF files (done) · #10 build the H1 in the editor (done) · #11 robot
+  facade (done) · #17 robot sensors (done).
 
 **US2. A robot that learns to balance.** As a player, I want to see the robot stand and
 recover from pushes by stepping, so that I can see what it learned on its own.
 - Acceptance: the trained policy steps in place and survives the level 1 pushes; it only
   uses what a real robot can measure.
-- Tasks: [x] #34 locomotion agent · [x] #35 reward terms · [x] #36 randomization, sensor
-  noise and training pushes · #40 match Unitree's training setup · [x] #14 training scene
-  · #15 train the policy and export three checkpoints.
+- Tasks: #34 locomotion agent (done) · #35 reward terms (done) · #36 randomization, sensor
+  noise and training pushes (done) · #40 match Unitree's training setup · #14 training
+  scene (done) · #15 train the policy and export three checkpoints.
 
 **US3. Compare training stages.** As a player, I want to choose the untrained, partially
 trained or fully trained robot, so that I can see how learning changes it.
@@ -159,7 +159,7 @@ and end in Won or Failed, so that I know when I win or lose and can play again.
 most, harder each time, so that staying up is a challenge.
 - Acceptance: the opponent picks the moment and direction of each push from the robot's
   state; the strength grows with each push.
-- Tasks: [x] #19 pushes of growing strength · adversarial push strategy (new issue).
+- Tasks: #19 pushes of growing strength (done) · adversarial push strategy (new issue).
 
 **US7. Push the robot myself.** As a player, I want to push the robot with a key, so that
 I can test its balance myself.
@@ -186,8 +186,8 @@ that it does more than stand.
 
 **US11. A shared way of working.** As team members, we want rules for branches, reviews
 and code style, so that we can work in parallel without breaking each other's work.
-- Tasks: [x] #1 repository structure and rules · [x] #3 Unity project · [x] #5
-  contribution guidelines and design notes.
+- Tasks: #1 repository structure and rules (done) · #3 Unity project (done) · #5
+  contribution guidelines and design notes (done).
 
 **US12. Delivery 1.** As team members, we want the description and the architecture
 diagrams delivered, so that the design is agreed before the game is built.
