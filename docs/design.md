@@ -124,8 +124,17 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
 ## Game loop
 
 - Main menu → level → Ready → Running → Won or Failed → Restart or back to the menu.
+  Running can be paused. The state diagram is in [docs/uml/](uml/).
+- Every run creates a new robot when it enters Ready and destroys it when it ends, so
+  each run starts from the same clean state.
 - **Level 1 win:** survive 20 s and 5 pushes of growing strength. **Fail:** the robot
   falls. The player can also push the robot.
+- **AI opponent:** in the game the pushes come from a programmed opponent instead of at
+  random. It reads the robot's state and pushes the way the robot already leans, or while
+  one foot is in the air, harder with each push. Training keeps the random pushes.
+- **Score:** points for every second the robot stays up, a bonus for each push it resists
+  that grows with the push strength, and a bonus for winning; in level 2, points for each
+  target and for the time left. The best score of each level is saved between sessions.
 - Each level can show the robot at three training stages (untrained, partially
   trained, final), which are checkpoints of the same training run stored as `.onnx`
   in `Assets/BipedRL/Policies/`.
@@ -136,12 +145,12 @@ Only patterns that solve a real problem here. Every pattern used appears in the 
 
 | Pattern | Where | Why |
 |---|---|---|
-| **State** | Game loop: MainMenu → Ready → Running → Won / Failed → Restart or Menu | The closed loop needs explicit states and transitions instead of boolean flags |
-| **Observer** (C# events) | `RobotFell`, `PushApplied`, `LevelWon`, `LevelFailed`, `StateChanged` → HUD and UI; `EpisodeStarted` → training randomizer and pusher | The simulation never references the UI, and the agent never references the training tools (SRP, DIP) |
-| **Strategy** | `IRewardTerm` (velocity tracking, gait contact, height, action rate…), `ITerminationCondition` (pelvis contact, lean limit), `IVelocityTargetSource` (random for training, fixed for level 1, towards the goal for level 2); later `IPathfinder` | Each level composes its own list and target source; new terms do not modify the agent (OCP) |
+| **State** | Game loop: MainMenu → Ready → Running (⇄ Paused) → Won / Failed → Restart or Menu | The closed loop needs explicit states and transitions instead of boolean flags |
+| **Observer** (C# events) | `RobotFell`, `PushApplied`, `LevelWon`, `LevelFailed`, `StateChanged`, `ScoreChanged` → HUD, score and UI; `EpisodeStarted` → training randomizer and pusher | The simulation never references the UI, and the agent never references the training tools (SRP, DIP) |
+| **Strategy** | `IRewardTerm` (velocity tracking, gait contact, height, action rate…), `ITerminationCondition` (pelvis contact, lean limit), `IVelocityTargetSource` (random for training, fixed for level 1, towards the goal for level 2), `IPushStrategy` (random for training, adversarial AI opponent in the game); later `IPathfinder` | Each level composes its own list, target source and opponent; new ones do not modify the agent or the pusher (OCP) |
 | **Facade** | `RobotBody` over `ArticulationBody` | Hides root teleporting, DOF indices and degree/radian conversions behind `SetJointTargets`, `ResetPose` and `ReadState` (Law of Demeter) |
 | **Factory** | URDF importer: one joint builder per URDF joint type | New joint types are new classes, not new `if` branches |
-| **Command** | Input System actions (Push, Restart, Pause); a push is a command object used by the player and by the random perturbator | Decouples input from the actions it triggers |
+| **Command** | Input System actions (Push, Restart, Pause); a push is a command object used by the player, the AI opponent and the training pushes | Decouples input from the actions it triggers |
 | **Decorator** | `NoisySensorReadings` wraps the robot's `ISensorReadings` | Adds sensor noise to what the policy observes without changing the robot or the rewards |
 
 - **Singleton is avoided** on purpose: a bootstrap object creates and wires the
