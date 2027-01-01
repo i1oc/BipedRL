@@ -11,7 +11,7 @@ namespace BipedRL.Game
 {
     /// <summary>
     /// What every level shares: a run creates the robot, its fall detector and its opponent,
-    /// and destroys them when it ends. Each level only says when the run is won.
+    /// and destroys them when it ends. Each level only says who its opponent is and when the run is won.
     /// </summary>
     public abstract class LevelController : MonoBehaviour, ILevel
     {
@@ -62,7 +62,7 @@ namespace BipedRL.Game
             fallDetector.RobotFell += OnRobotFell;
 
             pusher = robot.gameObject.AddComponent<Pusher>();
-            pusher.Configure(new RandomPushStrategy(opponentSettings), body);
+            pusher.Configure(CreateOpponent(opponentSettings), body);
         }
 
         public void Tick()
@@ -96,6 +96,9 @@ namespace BipedRL.Game
             fallDetector = null;
             pusher = null;
         }
+
+        /// <summary>Creates the strategy of this level's opponent for a new run.</summary>
+        protected abstract IPushStrategy CreateOpponent(OpponentSettings settings);
 
         /// <summary>Whether the run is won. Checked every frame while it is being played.</summary>
         protected abstract bool CheckWin();

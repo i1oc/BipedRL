@@ -161,8 +161,10 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
 - **Level 1 win:** survive 20 s and 5 pushes of growing strength. **Fail:** the robot
   falls. The player can also push the robot.
 - **AI opponent:** in the game the pushes come from a programmed opponent instead of at
-  random. It reads the robot's state and pushes the way the robot already leans, or while
-  one foot is in the air, harder with each push. Training keeps the random pushes.
+  random. Every 3 s it waits for a moment when a single foot holds the robot and pushes the
+  way the robot is already falling, harder with each push. The direction comes from treating
+  the robot as an inverted pendulum: its lean plus its speed give the point where it would
+  have to step to stop (the capture point). Training keeps the random pushes.
 - **Score:** points for every second the robot stays up, a bonus for each push it resists
   that grows with the push strength, and a bonus for winning; in level 2, points for each
   target and for the time left. The best score of each level is saved between sessions.

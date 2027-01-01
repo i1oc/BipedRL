@@ -1,3 +1,4 @@
+using BipedRL.Pushes;
 using UnityEngine;
 
 namespace BipedRL.Game
@@ -17,6 +18,11 @@ namespace BipedRL.Game
 
         public float TimeLeft => Mathf.Max(0f, duration - RunTime);
         public int PushesToSurvive => pushesToSurvive;
+
+        protected override IPushStrategy CreateOpponent(OpponentSettings settings)
+        {
+            return new AdversarialPushStrategy(settings);
+        }
 
         protected override bool CheckWin()
         {
