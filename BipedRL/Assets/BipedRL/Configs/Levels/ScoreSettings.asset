@@ -15,3 +15,5 @@ MonoBehaviour:
   pointsPerSecond: 10
   pointsPerPushSpeed: 200
   winBonus: 500
+  pointsPerGoal: 200
+  pointsPerSecondLeft: 10

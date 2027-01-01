@@ -165,7 +165,11 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   falls. The player can also push the robot with the arrow keys or WASD, as seen from the
   camera. Those pushes do not count to win or score. An arrow shows each push: red for the
   opponent, blue for the player.
-- **AI opponent:** in the game the pushes come from a programmed opponent instead of at
+- **Level 2 win:** walk to 3 targets, in order, in 60 s. **Fail:** the robot falls or the time
+  runs out. The velocity target turns the robot towards the next point and slows it down the
+  more it still has to turn, within the ranges used in training. Its opponent pushes at random
+  and gently. It needs a policy trained to walk (training difficulty `target_speed` above 0).
+- **AI opponent:** in level 1 the pushes come from a programmed opponent instead of at
   random. Every 3 s it waits for a moment when a single foot holds the robot and pushes the
   way the robot is already falling, harder with each push. The direction comes from treating
   the robot as an inverted pendulum: its lean plus its speed give the point where it would

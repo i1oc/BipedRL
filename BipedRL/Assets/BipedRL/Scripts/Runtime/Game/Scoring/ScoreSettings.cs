@@ -20,8 +20,18 @@ namespace BipedRL.Game
         [Min(0)]
         [SerializeField] private int winBonus = 500;
 
+        [Tooltip("Points for each target the robot walks to.")]
+        [Min(0)]
+        [SerializeField] private int pointsPerGoal = 200;
+
+        [Tooltip("Points for each second left after reaching every target.")]
+        [Min(0)]
+        [SerializeField] private int pointsPerSecondLeft = 10;
+
         public int PointsPerSecond => pointsPerSecond;
         public int PointsPerPushSpeed => pointsPerPushSpeed;
         public int WinBonus => winBonus;
+        public int PointsPerGoal => pointsPerGoal;
+        public int PointsPerSecondLeft => pointsPerSecondLeft;
     }
 }
