@@ -1,3 +1,5 @@
+using System;
+
 namespace BipedRL.Game
 {
     /// <summary>
@@ -36,6 +38,11 @@ namespace BipedRL.Game
         /// <summary>The chosen level, or null until the player chooses one.</summary>
         public ILevel Level => selection.Level;
 
+        public TrainingStage Stage => selection.Stage;
+
+        /// <summary>Observer pattern: raised when the player chooses another training stage.</summary>
+        public event Action StageChanged;
+
         public bool IsRunning => IsCurrent(running);
 
         /// <summary>Starts a run of the given level from the main menu.</summary>
@@ -55,6 +62,21 @@ namespace BipedRL.Game
             {
                 StateMachine.ChangeTo(ready);
             }
+        }
+
+        /// <summary>
+        /// Chooses the policy that controls the robot. During a level, a new run starts with it.
+        /// </summary>
+        public void ChangeStage(TrainingStage stage)
+        {
+            if (stage == selection.Stage)
+            {
+                return;
+            }
+
+            selection.Stage = stage;
+            StageChanged?.Invoke();
+            Restart();
         }
 
         public void TogglePause()

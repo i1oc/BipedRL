@@ -3,7 +3,8 @@
     <ui:VisualElement name="screen" class="screen">
         <ui:VisualElement class="panel">
             <ui:Label class="title" text="BipedRL" />
-            <ui:Label class="text" text="A Unitree H1 that learned to keep its balance. Choose a level." />
+            <ui:Label class="text" text="A Unitree H1 that learned to keep its balance. Choose its training and a level." />
+            <ui:VisualElement name="stages" class="stages" />
             <ui:VisualElement name="levels" />
             <ui:Button name="quit" class="button" text="Quit" />
         </ui:VisualElement>

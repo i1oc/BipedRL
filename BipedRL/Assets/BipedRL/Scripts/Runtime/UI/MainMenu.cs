@@ -33,6 +33,7 @@ namespace BipedRL.UI
                 levelButtons.Add(level, button);
             }
 
+            new StageSelector(root.Q("stages"), loop);
             loop.StateMachine.StateChanged += OnStateChanged;
         }
 

@@ -23,8 +23,8 @@ namespace BipedRL.Game
 
         [SerializeField] private LocomotionAgent robotPrefab;
 
-        [Tooltip("Trained policy that controls the robot.")]
-        [SerializeField] private ModelAsset policy;
+        [Tooltip("Policy that controls the robot in each training stage.")]
+        [SerializeField] private PolicySet policies;
 
         [Tooltip("The robot has fallen as soon as one of these is met.")]
         [SerializeField] private List<TerminationCondition> fallConditions = new List<TerminationCondition>();
@@ -61,7 +61,7 @@ namespace BipedRL.Game
             scoreKeeper = CreateScoreKeeper(scoreSettings);
         }
 
-        public void StartRun()
+        public void StartRun(TrainingStage stage)
         {
             RunTime = 0f;
             robot = Instantiate(robotPrefab, transform.position, transform.rotation, transform);
@@ -69,7 +69,7 @@ namespace BipedRL.Game
             // The prefab keeps its agent disabled: ML-Agents may place the robot as soon as the
             // agent is enabled, and only now are all the robot's parts awake.
             robot.enabled = true;
-            LoadPolicy();
+            LoadPolicy(stage);
 
             body = robot.GetComponentInChildren<RobotBody>();
             fallDetector = robot.gameObject.AddComponent<FallDetector>();
@@ -137,11 +137,12 @@ namespace BipedRL.Game
         /// <summary>Whether the run is won. Checked every frame while it is being played.</summary>
         protected abstract bool CheckWin();
 
-        private void LoadPolicy()
+        private void LoadPolicy(TrainingStage stage)
         {
+            ModelAsset policy = policies.Policy(stage);
             if (policy == null)
             {
-                Debug.LogWarning($"{name}: no policy assigned, so the robot only holds its pose and falls.", this);
+                Debug.LogWarning($"{policies.name} has no policy for the stage {stage}, so the robot only holds its pose and falls.", this);
                 return;
             }
 

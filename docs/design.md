@@ -176,7 +176,8 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   the level is won. The best score of each level is saved between sessions.
 - Each level can show the robot at three training stages (untrained, partially
   trained, final), which are checkpoints of the same training run stored as `.onnx`
-  in `Assets/BipedRL/Policies/`.
+  in `Assets/BipedRL/Policies/`. The player chooses one in the menu or during a level, which
+  starts a new run. The `H1Policies` asset holds the three models for every level.
 
 ## Design patterns
 

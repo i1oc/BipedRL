@@ -151,7 +151,7 @@ MonoBehaviour:
   levelName: 'Level 1: Stand'
   goal: Stay up for 20 seconds and 5 pushes
   robotPrefab: {fileID: 7990802946368174578, guid: a25e297ec9805634a8b7efadce11b6f7, type: 3}
-  policy: {fileID: 0}
+  policies: {fileID: 11400000, guid: 5d0933ba199a414cbd87b7e37a12bf42, type: 2}
   fallConditions:
   - {fileID: 11400000, guid: 5c0d247184e2d2f4da6dbc6d31a1e513, type: 2}
   - {fileID: 11400000, guid: 5cef996b54273f64e94fdec38f3d9724, type: 2}

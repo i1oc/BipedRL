@@ -103,3 +103,34 @@
     padding: 14px;
     white-space: normal;
 }
+
+.stages {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.hud-stages {
+    position: absolute;
+    left: 40px;
+    bottom: 70px;
+}
+
+.stage-button {
+    flex-grow: 1;
+    height: 52px;
+    margin: 3px;
+    font-size: 22px;
+    color: rgb(200, 208, 222);
+    background-color: rgba(60, 70, 92, 0.9);
+    border-width: 0;
+    border-radius: 8px;
+}
+
+.stage-button:hover {
+    background-color: rgb(84, 98, 128);
+}
+
+.stage-button--selected {
+    color: rgb(20, 26, 38);
+    background-color: rgb(255, 196, 92);
+}
