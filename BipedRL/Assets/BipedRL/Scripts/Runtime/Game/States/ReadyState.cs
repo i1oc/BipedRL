@@ -10,7 +10,7 @@ namespace BipedRL.Game
     public sealed class ReadyState : IGameState
     {
         private readonly GameStateMachine stateMachine;
-        private readonly ILevel level;
+        private readonly LevelSelection selection;
         private readonly IGameState running;
         private readonly float countdown;
         private float previousTimeScale;
@@ -18,10 +18,10 @@ namespace BipedRL.Game
         /// <summary>Seconds until the run starts.</summary>
         public float TimeLeft { get; private set; }
 
-        public ReadyState(GameStateMachine stateMachine, ILevel level, IGameState running, float countdown)
+        public ReadyState(GameStateMachine stateMachine, LevelSelection selection, IGameState running, float countdown)
         {
             this.stateMachine = stateMachine;
-            this.level = level;
+            this.selection = selection;
             this.running = running;
             this.countdown = countdown;
         }
@@ -31,8 +31,8 @@ namespace BipedRL.Game
             TimeLeft = countdown;
             previousTimeScale = Time.timeScale;
             Time.timeScale = 0f;
-            level.EndRun();
-            level.StartRun();
+            selection.Level.EndRun();
+            selection.Level.StartRun();
         }
 
         public void Tick()

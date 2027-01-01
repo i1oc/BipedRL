@@ -151,6 +151,9 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
 
 - Main menu → level → Ready → Running → Won or Failed → Restart or back to the menu.
   Running can be paused. The state diagram is in [docs/uml/](uml/).
+- The game is a single scene (`Scenes/Game`) with one object per level. The menu lists those
+  levels, and the loop, the UI and the input reach the chosen one through `ILevel`, so a new
+  level does not change them.
 - Every run creates a new robot when it enters Ready and destroys it when it ends, so
   each run starts from the same clean state.
 - Physics is stopped during the countdown in Ready: an untrained robot falls in about 2 s,

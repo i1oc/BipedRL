@@ -106,7 +106,7 @@ Set when the project was created; never change them:
 ### Avoiding scene and prefab conflicts
 
 - One owner per scene or prefab at a time. The issue says which assets it touches.
-- Small scenes: one per level and one per training setup. Scenes only place prefabs.
+- Small scenes: one for the game, with every level, and one per training setup. Scenes only place prefabs.
 - Change prefabs (nested prefabs), not scene overrides.
 - Tunable values live in ScriptableObjects (reward weights, level settings).
 - Prefer wiring in code over long chains of inspector references.
