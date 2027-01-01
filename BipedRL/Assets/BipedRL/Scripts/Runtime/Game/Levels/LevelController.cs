@@ -30,6 +30,7 @@ namespace BipedRL.Game
         [SerializeField] private ScoreSettings scoreSettings;
 
         private LocomotionAgent robot;
+        private RobotBody body;
         private FallDetector fallDetector;
         private Pusher pusher;
         private ScoreKeeper scoreKeeper;
@@ -43,6 +44,9 @@ namespace BipedRL.Game
         /// <summary>Raised after each push of the opponent.</summary>
         public event Action<PushCommand> OpponentPushed;
 
+        /// <summary>Raised after each push of the player.</summary>
+        public event Action<PushCommand> PlayerPushed;
+
         public string LevelName => levelName;
 
         /// <summary>Points of this run.</summary>
@@ -51,19 +55,8 @@ namespace BipedRL.Game
         /// <summary>Seconds played in this run.</summary>
         public float RunTime { get; private set; }
 
-        /// <summary>Pushes the robot has received in this run.</summary>
+        /// <summary>Pushes the opponent has given in this run.</summary>
         public int PushCount => pusher != null ? pusher.PushCount : 0;
-
-        /// <summary>Used by editor tools that create level scenes.</summary>
-        public void Configure(string displayName, LocomotionAgent prefab, IEnumerable<TerminationCondition> conditions,
-                              OpponentSettings opponent, ScoreSettings score)
-        {
-            levelName = displayName;
-            scoreSettings = score;
-            robotPrefab = prefab;
-            fallConditions = new List<TerminationCondition>(conditions);
-            opponentSettings = opponent;
-        }
 
         private void Awake()
         {
@@ -80,7 +73,7 @@ namespace BipedRL.Game
             robot.enabled = true;
             LoadPolicy();
 
-            RobotBody body = robot.GetComponentInChildren<RobotBody>();
+            body = robot.GetComponentInChildren<RobotBody>();
             fallDetector = robot.gameObject.AddComponent<FallDetector>();
             fallDetector.Configure(body, fallConditions);
             fallDetector.RobotFell += OnRobotFell;
@@ -121,8 +114,20 @@ namespace BipedRL.Game
             robot.gameObject.SetActive(false);
             Destroy(robot.gameObject);
             robot = null;
+            body = null;
             fallDetector = null;
             pusher = null;
+        }
+
+        /// <summary>
+        /// Pushes the robot for the player, at the given velocity in m/s and world coordinates.
+        /// These pushes do not count to win or score, or the player could give easy ones.
+        /// </summary>
+        public void PushRobot(Vector3 velocity)
+        {
+            var push = new PushCommand(body, velocity);
+            push.Execute();
+            PlayerPushed?.Invoke(push);
         }
 
         /// <summary>Creates the strategy of this level's opponent for a new run.</summary>

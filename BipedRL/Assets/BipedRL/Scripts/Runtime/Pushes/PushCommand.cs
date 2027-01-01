@@ -17,9 +17,13 @@ namespace BipedRL.Pushes
         /// <summary>Horizontal velocity the pelvis gets, in m/s and world coordinates.</summary>
         public Vector3 Velocity { get; }
 
+        /// <summary>Where the pelvis was when the push was created, in world coordinates.</summary>
+        public Vector3 Origin { get; }
+
         public PushCommand(RobotBody robot, Vector3 velocity)
         {
             this.robot = robot;
+            Origin = robot.BasePosition;
             Velocity = velocity;
         }
 

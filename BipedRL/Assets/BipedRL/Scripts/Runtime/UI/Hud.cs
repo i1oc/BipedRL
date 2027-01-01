@@ -1,4 +1,6 @@
+using BipedRL.Commands;
 using BipedRL.Game;
+using BipedRL.Pushes;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -23,6 +25,7 @@ namespace BipedRL.UI
         private Label pushesLabel;
         private Label scoreLabel;
         private Label countdownLabel;
+        private Label lastPushLabel;
         private Label resultTitle;
         private Label resultSummary;
 
@@ -41,26 +44,26 @@ namespace BipedRL.UI
             pushesLabel = root.Q<Label>("pushes");
             scoreLabel = root.Q<Label>("score");
             countdownLabel = root.Q<Label>("countdown");
+            lastPushLabel = root.Q<Label>("last-push");
             resultTitle = root.Q<Label>("result-title");
             resultSummary = root.Q<Label>("result-summary");
 
             root.Q<Button>("play").clicked += loop.Play;
-            root.Q<Button>("play-again").clicked += loop.Play;
-            root.Q<Button>("pause-button").clicked += loop.TogglePause;
-            root.Q<Button>("resume").clicked += loop.TogglePause;
+            // The same commands the keys use.
+            ICommand restart = new RestartCommand(loop);
+            ICommand pause = new PauseCommand(loop);
+            root.Q<Button>("play-again").clicked += restart.Execute;
+            root.Q<Button>("pause-restart").clicked += restart.Execute;
+            root.Q<Button>("pause-button").clicked += pause.Execute;
+            root.Q<Button>("resume").clicked += pause.Execute;
             root.Q<Button>("pause-menu").clicked += loop.BackToMenu;
             root.Q<Button>("result-menu").clicked += loop.BackToMenu;
             root.Q<Button>("quit").clicked += Application.Quit;
 
             loop.StateMachine.StateChanged += OnStateChanged;
-        }
-
-        private void OnDestroy()
-        {
-            if (loop != null)
-            {
-                loop.StateMachine.StateChanged -= OnStateChanged;
-            }
+            level.RunStarted += ClearLastPush;
+            level.OpponentPushed += OnOpponentPushed;
+            level.PlayerPushed += OnPlayerPushed;
         }
 
         private void Update()
@@ -94,6 +97,21 @@ namespace BipedRL.UI
                 resultSummary.text = $"{level.RunTime:0.0} s standing, {level.PushCount} pushes\n" +
                                      $"{level.Score} points, best {highScores.Best(level.LevelName)}";
             }
+        }
+
+        private void ClearLastPush()
+        {
+            lastPushLabel.text = string.Empty;
+        }
+
+        private void OnOpponentPushed(PushCommand push)
+        {
+            lastPushLabel.text = $"Opponent push: {push.Velocity.magnitude:0.0} m/s";
+        }
+
+        private void OnPlayerPushed(PushCommand push)
+        {
+            lastPushLabel.text = $"Your push: {push.Velocity.magnitude:0.0} m/s";
         }
 
         private static void Show(VisualElement element, bool visible)
