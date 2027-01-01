@@ -153,6 +153,11 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   Running can be paused. The state diagram is in [docs/uml/](uml/).
 - Every run creates a new robot when it enters Ready and destroys it when it ends, so
   each run starts from the same clean state.
+- Physics is stopped during the countdown in Ready: an untrained robot falls in about 2 s,
+  before the player could see it.
+- The levels use `H1LevelAgent`, a prefab variant of the training agent without the training
+  tools (noise, random starts, random pushes, rewards). Both always share the observations,
+  the actions and the decision rate, which a trained policy depends on.
 - **Level 1 win:** survive 20 s and 5 pushes of growing strength. **Fail:** the robot
   falls. The player can also push the robot.
 - **AI opponent:** in the game the pushes come from a programmed opponent instead of at

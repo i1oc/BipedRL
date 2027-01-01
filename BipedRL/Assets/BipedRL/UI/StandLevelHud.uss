@@ -1,0 +1,85 @@
+.screen {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.status {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    right: 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.time {
+    font-size: 64px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.pushes {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+}
+
+.countdown {
+    position: absolute;
+    font-size: 220px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.panel {
+    width: 620px;
+    padding: 40px;
+    align-items: stretch;
+    background-color: rgba(20, 26, 38, 0.92);
+    border-radius: 16px;
+}
+
+.title {
+    font-size: 64px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.text {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 26px;
+    color: rgb(200, 208, 222);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.button {
+    height: 72px;
+    margin-top: 14px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(46, 110, 220);
+    border-width: 0;
+    border-radius: 10px;
+}
+
+.button:hover {
+    background-color: rgb(74, 136, 240);
+}
+
+.small-button {
+    width: 150px;
+    height: 56px;
+    font-size: 26px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(20, 26, 38, 0.8);
+    border-width: 0;
+    border-radius: 10px;
+}
+
+.small-button:hover {
+    background-color: rgb(46, 110, 220);
+}

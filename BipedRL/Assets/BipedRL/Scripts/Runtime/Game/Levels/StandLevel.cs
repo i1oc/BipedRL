@@ -1,0 +1,26 @@
+using UnityEngine;
+
+namespace BipedRL.Game
+{
+    /// <summary>
+    /// Level 1: the robot steps in place and must stay up while the opponent pushes it.
+    /// </summary>
+    public sealed class StandLevel : LevelController
+    {
+        [Tooltip("Time the robot must stay up, in seconds.")]
+        [Min(1f)]
+        [SerializeField] private float duration = 20f;
+
+        [Tooltip("Pushes the robot must survive.")]
+        [Min(0)]
+        [SerializeField] private int pushesToSurvive = 5;
+
+        public float TimeLeft => Mathf.Max(0f, duration - RunTime);
+        public int PushesToSurvive => pushesToSurvive;
+
+        protected override bool CheckWin()
+        {
+            return RunTime >= duration && PushCount >= pushesToSurvive;
+        }
+    }
+}
