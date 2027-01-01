@@ -7,6 +7,7 @@ namespace BipedRL.Game
     /// </summary>
     public sealed class GameLoop
     {
+        private readonly LevelSelection selection = new LevelSelection();
         private readonly IGameState mainMenu;
         private readonly IGameState ready;
         private readonly IGameState running;
@@ -16,14 +17,14 @@ namespace BipedRL.Game
 
         public GameStateMachine StateMachine { get; } = new GameStateMachine();
 
-        public GameLoop(ILevel level, float countdown)
+        public GameLoop(float countdown)
         {
-            mainMenu = new MainMenuState(level);
+            mainMenu = new MainMenuState(selection);
             paused = new PausedState();
             won = new WonState();
             failed = new FailedState();
-            running = new RunningState(StateMachine, level, won, failed);
-            ready = new ReadyState(StateMachine, level, running, countdown);
+            running = new RunningState(StateMachine, selection, won, failed);
+            ready = new ReadyState(StateMachine, selection, running, countdown);
         }
 
         /// <summary>Opens the main menu, the first state of the game.</summary>
@@ -32,13 +33,17 @@ namespace BipedRL.Game
             StateMachine.ChangeTo(mainMenu);
         }
 
+        /// <summary>The chosen level, or null until the player chooses one.</summary>
+        public ILevel Level => selection.Level;
+
         public bool IsRunning => IsCurrent(running);
 
-        /// <summary>Starts a run from the main menu.</summary>
-        public void Play()
+        /// <summary>Starts a run of the given level from the main menu.</summary>
+        public void Play(ILevel level)
         {
             if (IsCurrent(mainMenu))
             {
+                selection.Level = level;
                 StateMachine.ChangeTo(ready);
             }
         }

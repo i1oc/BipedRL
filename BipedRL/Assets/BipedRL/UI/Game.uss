@@ -20,7 +20,7 @@
     -unity-font-style: bold;
 }
 
-.pushes {
+.counter {
     font-size: 40px;
     color: rgb(255, 255, 255);
 }
@@ -96,4 +96,10 @@
     bottom: 24px;
     font-size: 24px;
     color: rgb(225, 230, 240);
+}
+
+.level-button {
+    height: auto;
+    padding: 14px;
+    white-space: normal;
 }

@@ -1,21 +1,15 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-    <Style src="StandLevelHud.uss" />
+    <Style src="Game.uss" />
     <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
         <ui:VisualElement name="status" class="status">
             <ui:Label name="time" class="time" text="20.0 s" />
-            <ui:Label name="pushes" class="pushes" text="Pushes 0 / 5" />
-            <ui:Label name="score" class="pushes" text="0 points" />
+            <ui:Label name="progress" class="counter" text="Pushes 0 / 5" />
+            <ui:Label name="score" class="counter" text="0 points" />
             <ui:Button name="pause-button" class="small-button" text="Pause" />
         </ui:VisualElement>
         <ui:Label name="last-push" class="last-push" picking-mode="Ignore" />
         <ui:Label name="help" class="help" text="Arrows or WASD: push    R: restart    Esc: pause" picking-mode="Ignore" />
         <ui:Label name="countdown" class="countdown" text="3" picking-mode="Ignore" />
-        <ui:VisualElement name="menu" class="panel">
-            <ui:Label class="title" text="BipedRL" />
-            <ui:Label class="text" text="Level 1: stay up for 20 seconds and 5 pushes" />
-            <ui:Button name="play" class="button" text="Play" />
-            <ui:Button name="quit" class="button" text="Quit" />
-        </ui:VisualElement>
         <ui:VisualElement name="pause" class="panel">
             <ui:Label class="title" text="Paused" />
             <ui:Button name="resume" class="button" text="Resume" />

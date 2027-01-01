@@ -29,7 +29,8 @@ namespace BipedRL.UI
         private LineRenderer line;
         private float hideTime;
 
-        public void Connect(LevelController level)
+        /// <summary>Shows the pushes of a level. Called once for each level.</summary>
+        public void Watch(ILevel level)
         {
             level.RunStarted += Hide;
             level.OpponentPushed += ShowOpponentPush;

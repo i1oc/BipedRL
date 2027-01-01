@@ -9,7 +9,10 @@ namespace BipedRL.Game
     /// </summary>
     public sealed class GameBootstrap : MonoBehaviour
     {
-        [SerializeField] private StandLevel level;
+        [Tooltip("Levels of the game, in the order of the menu.")]
+        [SerializeField] private LevelController[] levels;
+
+        [SerializeField] private MainMenu mainMenu;
         [SerializeField] private Hud hud;
         [SerializeField] private PushArrow pushArrow;
         [SerializeField] private PlayerInputHandler playerInput;
@@ -21,16 +24,22 @@ namespace BipedRL.Game
         private readonly HighScoreStore highScores = new HighScoreStore();
         private GameLoop loop;
 
-        // In Start, once every object of the scene is awake and the HUD document is loaded.
+        // In Start, once every object of the scene is awake and the UI documents are loaded.
         private void Start()
         {
-            loop = new GameLoop(level, countdown);
+            loop = new GameLoop(countdown);
 
-            // Before the HUD, so the best score it shows already includes this run.
+            // Before the UI, so the best score it shows already includes this run.
             loop.StateMachine.StateChanged += SaveScore;
-            hud.Connect(loop, level, highScores);
-            pushArrow.Connect(level);
-            playerInput.Connect(loop, level);
+            mainMenu.Connect(loop, levels, highScores);
+            hud.Connect(loop, highScores);
+            playerInput.Connect(loop);
+            foreach (LevelController level in levels)
+            {
+                hud.Watch(level);
+                pushArrow.Watch(level);
+            }
+
             loop.Start();
         }
 
@@ -43,7 +52,7 @@ namespace BipedRL.Game
         {
             if (state is WonState || state is FailedState)
             {
-                highScores.Submit(level.LevelName, level.Score);
+                highScores.Submit(loop.Level.LevelName, loop.Level.Score);
             }
         }
     }

@@ -7,33 +7,33 @@ namespace BipedRL.Game
     public sealed class RunningState : IGameState
     {
         private readonly GameStateMachine stateMachine;
-        private readonly ILevel level;
+        private readonly LevelSelection selection;
         private readonly IGameState won;
         private readonly IGameState failed;
 
-        public RunningState(GameStateMachine stateMachine, ILevel level, IGameState won, IGameState failed)
+        public RunningState(GameStateMachine stateMachine, LevelSelection selection, IGameState won, IGameState failed)
         {
             this.stateMachine = stateMachine;
-            this.level = level;
+            this.selection = selection;
             this.won = won;
             this.failed = failed;
         }
 
         public void Enter()
         {
-            level.LevelWon += OnLevelWon;
-            level.LevelFailed += OnLevelFailed;
+            selection.Level.LevelWon += OnLevelWon;
+            selection.Level.LevelFailed += OnLevelFailed;
         }
 
         public void Tick()
         {
-            level.Tick();
+            selection.Level.Tick();
         }
 
         public void Exit()
         {
-            level.LevelWon -= OnLevelWon;
-            level.LevelFailed -= OnLevelFailed;
+            selection.Level.LevelWon -= OnLevelWon;
+            selection.Level.LevelFailed -= OnLevelFailed;
         }
 
         private void OnLevelWon()

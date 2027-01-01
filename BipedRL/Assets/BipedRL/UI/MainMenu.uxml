@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Game.uss" />
+    <ui:VisualElement name="screen" class="screen">
+        <ui:VisualElement class="panel">
+            <ui:Label class="title" text="BipedRL" />
+            <ui:Label class="text" text="A Unitree H1 that learned to keep its balance. Choose a level." />
+            <ui:VisualElement name="levels" />
+            <ui:Button name="quit" class="button" text="Quit" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -16,8 +16,8 @@ namespace BipedRL.Game
         [Min(0)]
         [SerializeField] private int pushesToSurvive = 5;
 
-        public float TimeLeft => Mathf.Max(0f, duration - RunTime);
-        public int PushesToSurvive => pushesToSurvive;
+        public override string Progress => $"Pushes {PushCount} / {pushesToSurvive}";
+        public override float TimeLeft => Mathf.Max(0f, duration - RunTime);
 
         protected override IPushStrategy CreateOpponent(OpponentSettings settings)
         {

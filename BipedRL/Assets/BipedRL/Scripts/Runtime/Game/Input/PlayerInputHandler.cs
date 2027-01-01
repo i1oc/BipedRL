@@ -19,16 +19,14 @@ namespace BipedRL.Game
         [SerializeField] private Transform view;
 
         private GameLoop loop;
-        private LevelController level;
         private ICommand restart;
         private ICommand pause;
         private InputActionMap actions;
         private float nextPushTime;
 
-        public void Connect(GameLoop gameLoop, LevelController playedLevel)
+        public void Connect(GameLoop gameLoop)
         {
             loop = gameLoop;
-            level = playedLevel;
             restart = new RestartCommand(gameLoop);
             pause = new PauseCommand(gameLoop);
 
@@ -62,7 +60,7 @@ namespace BipedRL.Game
 
             Vector2 input = context.ReadValue<Vector2>();
             Vector3 direction = Vector3.ProjectOnPlane(view.right * input.x + view.forward * input.y, Vector3.up).normalized;
-            level.PushRobot(direction * pushSettings.Speed);
+            loop.Level.PushRobot(direction * pushSettings.Speed);
             nextPushTime = Time.time + pushSettings.Cooldown;
         }
 

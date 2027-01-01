@@ -3,16 +3,16 @@ namespace BipedRL.Game
     /// <summary>The player chooses what to play. There is no run in this state.</summary>
     public sealed class MainMenuState : IGameState
     {
-        private readonly ILevel level;
+        private readonly LevelSelection selection;
 
-        public MainMenuState(ILevel level)
+        public MainMenuState(LevelSelection selection)
         {
-            this.level = level;
+            this.selection = selection;
         }
 
         public void Enter()
         {
-            level.EndRun();
+            selection.Level?.EndRun();
         }
 
         public void Tick()

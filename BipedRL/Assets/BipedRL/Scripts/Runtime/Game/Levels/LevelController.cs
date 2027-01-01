@@ -18,6 +18,9 @@ namespace BipedRL.Game
         [Tooltip("Name the player sees. The best score is saved under it.")]
         [SerializeField] private string levelName;
 
+        [Tooltip("What the player must achieve, in one sentence.")]
+        [SerializeField] private string goal;
+
         [SerializeField] private LocomotionAgent robotPrefab;
 
         [Tooltip("Trained policy that controls the robot.")]
@@ -37,26 +40,21 @@ namespace BipedRL.Game
 
         public event Action LevelWon;
         public event Action LevelFailed;
-
-        /// <summary>Observer pattern: raised when a new robot is ready to play.</summary>
         public event Action RunStarted;
-
-        /// <summary>Raised after each push of the opponent.</summary>
         public event Action<PushCommand> OpponentPushed;
-
-        /// <summary>Raised after each push of the player.</summary>
         public event Action<PushCommand> PlayerPushed;
 
         public string LevelName => levelName;
+        public string Goal => goal;
+        public abstract string Progress { get; }
+        public abstract float TimeLeft { get; }
 
-        /// <summary>Points of this run.</summary>
         public int Score => scoreKeeper.Score;
 
-        /// <summary>Seconds played in this run.</summary>
         public float RunTime { get; private set; }
 
         /// <summary>Pushes the opponent has given in this run.</summary>
-        public int PushCount => pusher != null ? pusher.PushCount : 0;
+        protected int PushCount => pusher != null ? pusher.PushCount : 0;
 
         private void Awake()
         {
