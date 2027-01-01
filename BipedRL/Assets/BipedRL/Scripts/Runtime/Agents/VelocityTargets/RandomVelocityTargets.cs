@@ -37,9 +37,7 @@ namespace BipedRL.Agents
                 nextResampleTime += ranges.ResampleInterval;
             }
 
-            float headingError = Mathf.DeltaAngle(state.Heading * Mathf.Rad2Deg, heading * Mathf.Rad2Deg) * Mathf.Deg2Rad;
-            float yawRate = Mathf.Clamp(ranges.HeadingGain * headingError, -ranges.MaxYawRate, ranges.MaxYawRate);
-            return new VelocityTarget(forward, sideways, yawRate);
+            return new VelocityTarget(forward, sideways, ranges.YawRateTowards(state.Heading, heading));
         }
 
         private void Resample()

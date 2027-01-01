@@ -37,6 +37,9 @@ namespace BipedRL.Game
         /// <summary>Seconds played in this run.</summary>
         float RunTime { get; }
 
+        /// <summary>Where the robot is, in world coordinates, or where it will appear.</summary>
+        Vector3 RobotPosition { get; }
+
         /// <summary>Points of this run.</summary>
         int Score { get; }
 

@@ -16,6 +16,7 @@ namespace BipedRL.Game
         [SerializeField] private Hud hud;
         [SerializeField] private PushArrow pushArrow;
         [SerializeField] private PlayerInputHandler playerInput;
+        [SerializeField] private FollowCamera followCamera;
 
         [Tooltip("Seconds between choosing to play and the start of the run.")]
         [Min(0f)]
@@ -34,6 +35,7 @@ namespace BipedRL.Game
             mainMenu.Connect(loop, levels, highScores);
             hud.Connect(loop, highScores);
             playerInput.Connect(loop);
+            followCamera.Connect(loop);
             foreach (LevelController level in levels)
             {
                 hud.Watch(level);

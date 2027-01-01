@@ -36,7 +36,15 @@ namespace BipedRL.Agents
         public Vector2 Sideways => sideways;
         public float ResampleInterval => resampleInterval;
         public float MinSpeed => minSpeed;
-        public float HeadingGain => headingGain;
-        public float MaxYawRate => maxYawRate;
+
+        /// <summary>
+        /// Turning speed that faces the robot towards a heading, in rad/s: faster the larger the
+        /// error, up to the limit. Headings are in radians from the world forward axis.
+        /// </summary>
+        public float YawRateTowards(float currentHeading, float desiredHeading)
+        {
+            float error = Mathf.DeltaAngle(currentHeading * Mathf.Rad2Deg, desiredHeading * Mathf.Rad2Deg) * Mathf.Deg2Rad;
+            return Mathf.Clamp(headingGain * error, -maxYawRate, maxYawRate);
+        }
     }
 }

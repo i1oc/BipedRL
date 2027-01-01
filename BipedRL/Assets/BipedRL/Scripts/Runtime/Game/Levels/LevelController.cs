@@ -11,7 +11,8 @@ namespace BipedRL.Game
 {
     /// <summary>
     /// What every level shares: a run creates the robot, its fall detector and its opponent,
-    /// and destroys them when it ends. Each level only says who its opponent is, how it is scored and when the run is won.
+    /// and destroys them when it ends. Each level only says who its opponent is, how it is
+    /// scored and when the run is won or lost.
     /// </summary>
     public abstract class LevelController : MonoBehaviour, ILevel
     {
@@ -46,6 +47,7 @@ namespace BipedRL.Game
 
         public string LevelName => levelName;
         public string Goal => goal;
+        public Vector3 RobotPosition => body != null ? body.BasePosition : transform.position;
         public abstract string Progress { get; }
         public abstract float TimeLeft { get; }
 
@@ -80,16 +82,22 @@ namespace BipedRL.Game
             pusher.Configure(CreateOpponent(opponentSettings), body);
             pusher.PushApplied += OnOpponentPushed;
 
+            OnRobotCreated(robot);
             RunStarted?.Invoke();
         }
 
         public void Tick()
         {
             RunTime += Time.deltaTime;
+            UpdateRun();
             if (CheckWin())
             {
                 StopOpponent();
                 LevelWon?.Invoke();
+            }
+            else if (CheckLoss())
+            {
+                Fail();
             }
         }
 
@@ -102,6 +110,8 @@ namespace BipedRL.Game
 
             fallDetector.RobotFell -= OnRobotFell;
             pusher.PushApplied -= OnOpponentPushed;
+
+            OnRobotDestroyed();
 
             // ML-Agents reads the robot one last time when its agent is disabled, so the agent
             // goes first, while the physics bodies still exist.
@@ -134,6 +144,27 @@ namespace BipedRL.Game
         /// <summary>Creates the object that scores this level. Called once.</summary>
         protected abstract ScoreKeeper CreateScoreKeeper(ScoreSettings settings);
 
+        /// <summary>Lets a level prepare what it adds to a run, once the robot is ready.</summary>
+        protected virtual void OnRobotCreated(LocomotionAgent robot)
+        {
+        }
+
+        /// <summary>Lets a level destroy what it added to the run.</summary>
+        protected virtual void OnRobotDestroyed()
+        {
+        }
+
+        /// <summary>Called every frame of the run, before checking whether it is over.</summary>
+        protected virtual void UpdateRun()
+        {
+        }
+
+        /// <summary>Whether the run is lost for a reason other than a fall.</summary>
+        protected virtual bool CheckLoss()
+        {
+            return false;
+        }
+
         /// <summary>Whether the run is won. Checked every frame while it is being played.</summary>
         protected abstract bool CheckWin();
 
@@ -155,6 +186,11 @@ namespace BipedRL.Game
         }
 
         private void OnRobotFell()
+        {
+            Fail();
+        }
+
+        private void Fail()
         {
             StopOpponent();
             LevelFailed?.Invoke();
