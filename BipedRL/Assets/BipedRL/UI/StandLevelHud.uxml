@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="StandLevelHud.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="status" class="status">
+            <ui:Label name="time" class="time" text="20.0 s" />
+            <ui:Label name="pushes" class="pushes" text="Pushes 0 / 5" />
+            <ui:Button name="pause-button" class="small-button" text="Pause" />
+        </ui:VisualElement>
+        <ui:Label name="countdown" class="countdown" text="3" picking-mode="Ignore" />
+        <ui:VisualElement name="menu" class="panel">
+            <ui:Label class="title" text="BipedRL" />
+            <ui:Label class="text" text="Level 1: stay up for 20 seconds and 5 pushes" />
+            <ui:Button name="play" class="button" text="Play" />
+            <ui:Button name="quit" class="button" text="Quit" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pause" class="panel">
+            <ui:Label class="title" text="Paused" />
+            <ui:Button name="resume" class="button" text="Resume" />
+            <ui:Button name="pause-menu" class="button" text="Menu" />
+        </ui:VisualElement>
+        <ui:VisualElement name="result" class="panel">
+            <ui:Label name="result-title" class="title" text="You won!" />
+            <ui:Label name="result-summary" class="text" text="20.0 s standing, 5 pushes" />
+            <ui:Button name="play-again" class="button" text="Play again" />
+            <ui:Button name="result-menu" class="button" text="Menu" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

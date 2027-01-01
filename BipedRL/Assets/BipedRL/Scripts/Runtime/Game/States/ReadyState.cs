@@ -4,7 +4,8 @@ namespace BipedRL.Game
 {
     /// <summary>
     /// A new run is created and a countdown gives the player time to look at the robot. The
-    /// previous run is destroyed first, so every run starts from the same clean state.
+    /// previous run is destroyed first, so every run starts from the same clean state. Physics
+    /// is stopped meanwhile: an untrained robot would fall before the run starts.
     /// </summary>
     public sealed class ReadyState : IGameState
     {
@@ -12,6 +13,7 @@ namespace BipedRL.Game
         private readonly ILevel level;
         private readonly IGameState running;
         private readonly float countdown;
+        private float previousTimeScale;
 
         /// <summary>Seconds until the run starts.</summary>
         public float TimeLeft { get; private set; }
@@ -27,13 +29,15 @@ namespace BipedRL.Game
         public void Enter()
         {
             TimeLeft = countdown;
+            previousTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
             level.EndRun();
             level.StartRun();
         }
 
         public void Tick()
         {
-            TimeLeft -= Time.deltaTime;
+            TimeLeft -= Time.unscaledDeltaTime;
             if (TimeLeft <= 0f)
             {
                 stateMachine.ChangeTo(running);
@@ -42,6 +46,7 @@ namespace BipedRL.Game
 
         public void Exit()
         {
+            Time.timeScale = previousTimeScale;
         }
     }
 }
