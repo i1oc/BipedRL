@@ -40,8 +40,11 @@ namespace BipedRL.Game
         /// <summary>Points of this run.</summary>
         int Score { get; }
 
-        /// <summary>Creates the robot and everything else a run needs.</summary>
-        void StartRun();
+        /// <summary>
+        /// Creates the robot, controlled by the policy of the given stage, and everything else a
+        /// run needs.
+        /// </summary>
+        void StartRun(TrainingStage stage);
 
         /// <summary>Advances the run clock. Called only while the game is running.</summary>
         void Tick();

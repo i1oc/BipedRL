@@ -7,5 +7,7 @@ namespace BipedRL.Game
     {
         /// <summary>The chosen level, or null until the player chooses one.</summary>
         public ILevel Level { get; set; }
+
+        public TrainingStage Stage { get; set; } = TrainingStage.Trained;
     }
 }

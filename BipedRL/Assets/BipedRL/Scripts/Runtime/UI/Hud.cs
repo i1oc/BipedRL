@@ -54,6 +54,7 @@ namespace BipedRL.UI
             root.Q<Button>("pause-menu").clicked += loop.BackToMenu;
             root.Q<Button>("result-menu").clicked += loop.BackToMenu;
 
+            new StageSelector(root.Q("stages"), loop);
             loop.StateMachine.StateChanged += OnStateChanged;
         }
 

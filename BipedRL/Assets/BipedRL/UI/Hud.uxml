@@ -7,6 +7,7 @@
             <ui:Label name="score" class="counter" text="0 points" />
             <ui:Button name="pause-button" class="small-button" text="Pause" />
         </ui:VisualElement>
+        <ui:VisualElement name="stages" class="stages hud-stages" />
         <ui:Label name="last-push" class="last-push" picking-mode="Ignore" />
         <ui:Label name="help" class="help" text="Arrows or WASD: push    R: restart    Esc: pause" picking-mode="Ignore" />
         <ui:Label name="countdown" class="countdown" text="3" picking-mode="Ignore" />

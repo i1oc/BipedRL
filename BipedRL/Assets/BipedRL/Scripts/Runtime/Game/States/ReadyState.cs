@@ -32,7 +32,7 @@ namespace BipedRL.Game
             previousTimeScale = Time.timeScale;
             Time.timeScale = 0f;
             selection.Level.EndRun();
-            selection.Level.StartRun();
+            selection.Level.StartRun(selection.Stage);
         }
 
         public void Tick()
