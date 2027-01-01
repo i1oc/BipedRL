@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b58bb483916e479ab51111d05f396182, type: 3}
   m_Name: StandOpponent
   m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Pushes.OpponentSettings
-  interval: 3.5
+  interval: 3
+  maxWait: 0.8
   firstPushSpeed: 0.3
   speedStep: 0.1
