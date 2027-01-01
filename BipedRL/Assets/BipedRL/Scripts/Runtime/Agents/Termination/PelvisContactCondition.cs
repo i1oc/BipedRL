@@ -1,3 +1,4 @@
+using BipedRL.Robot;
 using UnityEngine;
 
 namespace BipedRL.Agents
@@ -9,9 +10,9 @@ namespace BipedRL.Agents
     [CreateAssetMenu(fileName = "PelvisContactCondition", menuName = "BipedRL/Termination Conditions/Pelvis Contact")]
     public sealed class PelvisContactCondition : TerminationCondition
     {
-        public override bool IsMet(StepContext step)
+        public override bool IsMet(RobotState state)
         {
-            return step.State.PelvisContact;
+            return state.PelvisContact;
         }
     }
 }
