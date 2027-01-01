@@ -10,11 +10,11 @@ namespace BipedRL.Training
     [CreateAssetMenu(fileName = "DomainRandomization", menuName = "BipedRL/Domain Randomization")]
     public sealed class DomainRandomization : ScriptableObject
     {
-        [Tooltip("Lowest friction between the feet and the ground.")]
+        [Tooltip("Lowest friction of the robot's bodies; a contact averages it with the ground's.")]
         [Min(0f)]
         [SerializeField] private float minFriction = 0.1f;
 
-        [Tooltip("Highest friction between the feet and the ground.")]
+        [Tooltip("Highest friction of the robot's bodies; a contact averages it with the ground's.")]
         [Min(0f)]
         [SerializeField] private float maxFriction = 1.25f;
 

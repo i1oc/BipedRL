@@ -172,8 +172,8 @@ namespace BipedRL.Robot
         }
 
         /// <summary>
-        /// Sets the friction between the robot and the ground. It multiplies the ground's own
-        /// friction, so on a ground with friction 1 it is the friction of the contact.
+        /// Sets the friction of the robot's bodies. A contact uses the average of this and the
+        /// ground's friction, as in Unitree's training (Isaac Gym averages both shapes).
         /// </summary>
         public void SetFriction(float friction)
         {
@@ -182,7 +182,7 @@ namespace BipedRL.Robot
             {
                 frictionMaterial = new PhysicsMaterial($"{name} friction")
                 {
-                    frictionCombine = PhysicsMaterialCombine.Multiply
+                    frictionCombine = PhysicsMaterialCombine.Average
                 };
 
                 foreach (Collider body in GetComponentsInChildren<Collider>(true))

@@ -60,8 +60,8 @@ namespace BipedRL.Editor.Training
             Debug.Log($"Created {LocomotionScenePath}.");
         }
 
-        // Unitree's ground has friction 1. The robot's friction multiplies it, so the friction
-        // drawn for each episode is the friction of the contact.
+        // Unitree's ground has friction 1. A contact averages it with the robot's friction,
+        // as Isaac Gym does.
         private static PhysicsMaterial LoadOrCreateGroundMaterial()
         {
             var material = AssetDatabase.LoadAssetAtPath<PhysicsMaterial>(GroundMaterialPath);

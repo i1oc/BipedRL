@@ -68,6 +68,7 @@ namespace BipedRL.Editor.RobotBuilding
 
             var body = gameObject.AddComponent<ArticulationBody>();
             body.immovable = false;
+            BodyPhysics.RemoveUnityDefaults(body);
             return new BuiltBody(gameObject, body);
         }
 

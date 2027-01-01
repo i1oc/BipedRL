@@ -34,6 +34,7 @@ namespace BipedRL.Editor.RobotBuilding
             body.anchorRotation = Quaternion.FromToRotation(Vector3.right, joint.Axis);
             body.twistLock = ArticulationDofLock.LimitedMotion;
             body.xDrive = CreateDrive(joint, settings.GetJoint(joint.Name));
+            BodyPhysics.RemoveUnityDefaults(body);
 
             return new LinkPlacement(new BuiltBody(gameObject, body), UrdfPose.Identity);
         }

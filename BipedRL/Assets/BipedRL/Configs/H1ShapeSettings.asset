@@ -40,7 +40,7 @@ MonoBehaviour:
   - linkName: left_ankle_link
     shapeType: 0
     center: {x: 0, y: -0.0295, z: 0.05}
-    boxSize: {x: 0.08, y: 0.081, z: 0.3}
+    boxSize: {x: 0.03, y: 0.081, z: 0.3}
     capsuleRadius: 0
     capsuleHeight: 0
   - linkName: right_hip_pitch_link
@@ -58,7 +58,7 @@ MonoBehaviour:
   - linkName: right_ankle_link
     shapeType: 0
     center: {x: 0, y: -0.0295, z: 0.05}
-    boxSize: {x: 0.08, y: 0.081, z: 0.3}
+    boxSize: {x: 0.03, y: 0.081, z: 0.3}
     capsuleRadius: 0
     capsuleHeight: 0
   footLinks:

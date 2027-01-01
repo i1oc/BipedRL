@@ -37,7 +37,9 @@ namespace BipedRL.Editor.RobotBuilding
         /// <summary>
         /// Shapes sized from the bounding boxes of Unitree's H1 meshes, converted to Unity
         /// coordinates. The hip yaw and hip roll motor housings get no shape: they sit inside
-        /// the pelvis area and never touch the ground.
+        /// the pelvis area and never touch the ground. The foot box is as wide as the sole
+        /// (3 cm), not as the wider ankle above it, so the robot gets no sideways support
+        /// the real foot does not give.
         /// </summary>
         public static IEnumerable<LinkShape> Shapes()
         {
@@ -49,7 +51,7 @@ namespace BipedRL.Editor.RobotBuilding
                 // Thigh and shank capsules leave a gap at the knee and ankle so neighbours never overlap.
                 yield return LinkShape.Capsule($"{side}_hip_pitch_link", new Vector3(0f, -0.2f, 0f), 0.05f, 0.34f);
                 yield return LinkShape.Capsule($"{side}_knee_link", new Vector3(0f, -0.2f, 0f), 0.045f, 0.34f);
-                yield return LinkShape.Box($"{side}_ankle_link", new Vector3(0f, -0.0295f, 0.05f), new Vector3(0.08f, 0.081f, 0.3f));
+                yield return LinkShape.Box($"{side}_ankle_link", new Vector3(0f, -0.0295f, 0.05f), new Vector3(0.03f, 0.081f, 0.3f));
             }
         }
 
