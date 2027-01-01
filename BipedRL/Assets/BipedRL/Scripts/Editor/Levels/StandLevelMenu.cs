@@ -58,7 +58,8 @@ namespace BipedRL.Editor.Levels
             PlaceCamera();
 
             var level = new GameObject("StandLevel").AddComponent<StandLevel>();
-            level.Configure(agent, FallConditions(), LoadOrCreate<OpponentSettings>("StandOpponent"));
+            level.Configure("Level 1: Stand", agent, FallConditions(),
+                            LoadOrCreate<OpponentSettings>("StandOpponent"), LoadOrCreate<ScoreSettings>("ScoreSettings"));
             new GameObject("GameBootstrap").AddComponent<GameBootstrap>().Configure(level, CreateHud());
 
             EditorSceneManager.SaveScene(scene, ScenePath);

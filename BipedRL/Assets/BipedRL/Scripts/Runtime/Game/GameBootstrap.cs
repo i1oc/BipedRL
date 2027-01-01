@@ -16,6 +16,7 @@ namespace BipedRL.Game
         [Min(0f)]
         [SerializeField] private float countdown = 3f;
 
+        private readonly HighScoreStore highScores = new HighScoreStore();
         private GameLoop loop;
 
         /// <summary>Used by editor tools that create level scenes.</summary>
@@ -29,13 +30,24 @@ namespace BipedRL.Game
         private void Start()
         {
             loop = new GameLoop(level, countdown);
-            hud.Connect(loop, level);
+
+            // Before the HUD, so the best score it shows already includes this run.
+            loop.StateMachine.StateChanged += SaveScore;
+            hud.Connect(loop, level, highScores);
             loop.Start();
         }
 
         private void Update()
         {
             loop.StateMachine.Tick();
+        }
+
+        private void SaveScore(IGameState state)
+        {
+            if (state is WonState || state is FailedState)
+            {
+                highScores.Submit(level.LevelName, level.Score);
+            }
         }
     }
 }

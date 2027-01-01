@@ -13,6 +13,7 @@ namespace BipedRL.UI
     {
         private GameLoop loop;
         private StandLevel level;
+        private HighScoreStore highScores;
 
         private VisualElement menuPanel;
         private VisualElement statusPanel;
@@ -20,14 +21,16 @@ namespace BipedRL.UI
         private VisualElement resultPanel;
         private Label timeLabel;
         private Label pushesLabel;
+        private Label scoreLabel;
         private Label countdownLabel;
         private Label resultTitle;
         private Label resultSummary;
 
-        public void Connect(GameLoop gameLoop, StandLevel standLevel)
+        public void Connect(GameLoop gameLoop, StandLevel standLevel, HighScoreStore highScoreStore)
         {
             loop = gameLoop;
             level = standLevel;
+            highScores = highScoreStore;
 
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             menuPanel = root.Q("menu");
@@ -36,6 +39,7 @@ namespace BipedRL.UI
             resultPanel = root.Q("result");
             timeLabel = root.Q<Label>("time");
             pushesLabel = root.Q<Label>("pushes");
+            scoreLabel = root.Q<Label>("score");
             countdownLabel = root.Q<Label>("countdown");
             resultTitle = root.Q<Label>("result-title");
             resultSummary = root.Q<Label>("result-summary");
@@ -68,6 +72,7 @@ namespace BipedRL.UI
 
             timeLabel.text = $"{level.TimeLeft:0.0} s";
             pushesLabel.text = $"Pushes {level.PushCount} / {level.PushesToSurvive}";
+            scoreLabel.text = $"{level.Score} points";
             if (loop.StateMachine.Current is ReadyState ready)
             {
                 countdownLabel.text = Mathf.CeilToInt(ready.TimeLeft).ToString();
@@ -86,7 +91,8 @@ namespace BipedRL.UI
             if (finished)
             {
                 resultTitle.text = state is WonState ? "You won!" : "The robot fell";
-                resultSummary.text = $"{level.RunTime:0.0} s standing, {level.PushCount} pushes";
+                resultSummary.text = $"{level.RunTime:0.0} s standing, {level.PushCount} pushes\n" +
+                                     $"{level.Score} points, best {highScores.Best(level.LevelName)}";
             }
         }
 

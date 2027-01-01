@@ -148,12 +148,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edd89cbc61c2491ea35ab33d667d447b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BipedRL.Game.StandLevel
+  levelName: 'Level 1: Stand'
   robotPrefab: {fileID: 7990802946368174578, guid: a25e297ec9805634a8b7efadce11b6f7, type: 3}
   policy: {fileID: 0}
   fallConditions:
   - {fileID: 11400000, guid: 5c0d247184e2d2f4da6dbc6d31a1e513, type: 2}
   - {fileID: 11400000, guid: 5cef996b54273f64e94fdec38f3d9724, type: 2}
   opponentSettings: {fileID: 11400000, guid: 5735eec0ad775a547a47653fe5d50d04, type: 2}
+  scoreSettings: {fileID: 11400000, guid: f72373a4aa3e4b41865dc00725453804, type: 2}
   duration: 20
   pushesToSurvive: 5
 --- !u!4 &129124161
