@@ -7,6 +7,8 @@
             <ui:Label name="score" class="pushes" text="0 points" />
             <ui:Button name="pause-button" class="small-button" text="Pause" />
         </ui:VisualElement>
+        <ui:Label name="last-push" class="last-push" picking-mode="Ignore" />
+        <ui:Label name="help" class="help" text="Arrows or WASD: push    R: restart    Esc: pause" picking-mode="Ignore" />
         <ui:Label name="countdown" class="countdown" text="3" picking-mode="Ignore" />
         <ui:VisualElement name="menu" class="panel">
             <ui:Label class="title" text="BipedRL" />
@@ -17,6 +19,7 @@
         <ui:VisualElement name="pause" class="panel">
             <ui:Label class="title" text="Paused" />
             <ui:Button name="resume" class="button" text="Resume" />
+            <ui:Button name="pause-restart" class="button" text="Restart" />
             <ui:Button name="pause-menu" class="button" text="Menu" />
         </ui:VisualElement>
         <ui:VisualElement name="result" class="panel">

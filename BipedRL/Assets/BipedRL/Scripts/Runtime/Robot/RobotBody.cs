@@ -56,6 +56,9 @@ namespace BipedRL.Robot
         /// <summary>Height of the pelvis above the ground in the default pose, in metres.</summary>
         public float DefaultBaseHeight => jointSettings.DefaultPelvisHeight;
 
+        /// <summary>Where the pelvis is, in world coordinates.</summary>
+        public Vector3 BasePosition => rootBody.transform.position;
+
         /// <summary>Angles of the default standing pose, in radians.</summary>
         public IReadOnlyList<float> DefaultJointAngles => defaultAngles;
 

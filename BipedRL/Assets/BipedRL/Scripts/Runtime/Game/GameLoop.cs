@@ -32,10 +32,21 @@ namespace BipedRL.Game
             StateMachine.ChangeTo(mainMenu);
         }
 
-        /// <summary>Starts a run from the main menu, or a new one after winning or failing.</summary>
+        public bool IsRunning => IsCurrent(running);
+
+        /// <summary>Starts a run from the main menu.</summary>
         public void Play()
         {
-            if (IsCurrent(mainMenu) || IsCurrent(won) || IsCurrent(failed))
+            if (IsCurrent(mainMenu))
+            {
+                StateMachine.ChangeTo(ready);
+            }
+        }
+
+        /// <summary>Starts a new run of the same level, whether or not the current one is over.</summary>
+        public void Restart()
+        {
+            if (!IsCurrent(mainMenu))
             {
                 StateMachine.ChangeTo(ready);
             }

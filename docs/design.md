@@ -159,7 +159,9 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   tools (noise, random starts, random pushes, rewards). Both always share the observations,
   the actions and the decision rate, which a trained policy depends on.
 - **Level 1 win:** survive 20 s and 5 pushes of growing strength. **Fail:** the robot
-  falls. The player can also push the robot.
+  falls. The player can also push the robot with the arrow keys or WASD, as seen from the
+  camera. Those pushes do not count to win or score. An arrow shows each push: red for the
+  opponent, blue for the player.
 - **AI opponent:** in the game the pushes come from a programmed opponent instead of at
   random. Every 3 s it waits for a moment when a single foot holds the robot and pushes the
   way the robot is already falling, harder with each push. The direction comes from treating

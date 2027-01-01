@@ -83,3 +83,17 @@
 .small-button:hover {
     background-color: rgb(46, 110, 220);
 }
+
+.last-push {
+    position: absolute;
+    top: 120px;
+    font-size: 30px;
+    color: rgb(255, 196, 92);
+}
+
+.help {
+    position: absolute;
+    bottom: 24px;
+    font-size: 24px;
+    color: rgb(225, 230, 240);
+}
