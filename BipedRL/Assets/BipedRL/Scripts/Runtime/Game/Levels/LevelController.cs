@@ -11,10 +11,13 @@ namespace BipedRL.Game
 {
     /// <summary>
     /// What every level shares: a run creates the robot, its fall detector and its opponent,
-    /// and destroys them when it ends. Each level only says who its opponent is and when the run is won.
+    /// and destroys them when it ends. Each level only says who its opponent is, how it is scored and when the run is won.
     /// </summary>
     public abstract class LevelController : MonoBehaviour, ILevel
     {
+        [Tooltip("Name the player sees. The best score is saved under it.")]
+        [SerializeField] private string levelName;
+
         [SerializeField] private LocomotionAgent robotPrefab;
 
         [Tooltip("Trained policy that controls the robot.")]
@@ -24,13 +27,26 @@ namespace BipedRL.Game
         [SerializeField] private List<TerminationCondition> fallConditions = new List<TerminationCondition>();
 
         [SerializeField] private OpponentSettings opponentSettings;
+        [SerializeField] private ScoreSettings scoreSettings;
 
         private LocomotionAgent robot;
         private FallDetector fallDetector;
         private Pusher pusher;
+        private ScoreKeeper scoreKeeper;
 
         public event Action LevelWon;
         public event Action LevelFailed;
+
+        /// <summary>Observer pattern: raised when a new robot is ready to play.</summary>
+        public event Action RunStarted;
+
+        /// <summary>Raised after each push of the opponent.</summary>
+        public event Action<PushCommand> OpponentPushed;
+
+        public string LevelName => levelName;
+
+        /// <summary>Points of this run.</summary>
+        public int Score => scoreKeeper.Score;
 
         /// <summary>Seconds played in this run.</summary>
         public float RunTime { get; private set; }
@@ -39,11 +55,19 @@ namespace BipedRL.Game
         public int PushCount => pusher != null ? pusher.PushCount : 0;
 
         /// <summary>Used by editor tools that create level scenes.</summary>
-        public void Configure(LocomotionAgent prefab, IEnumerable<TerminationCondition> conditions, OpponentSettings opponent)
+        public void Configure(string displayName, LocomotionAgent prefab, IEnumerable<TerminationCondition> conditions,
+                              OpponentSettings opponent, ScoreSettings score)
         {
+            levelName = displayName;
+            scoreSettings = score;
             robotPrefab = prefab;
             fallConditions = new List<TerminationCondition>(conditions);
             opponentSettings = opponent;
+        }
+
+        private void Awake()
+        {
+            scoreKeeper = CreateScoreKeeper(scoreSettings);
         }
 
         public void StartRun()
@@ -63,6 +87,9 @@ namespace BipedRL.Game
 
             pusher = robot.gameObject.AddComponent<Pusher>();
             pusher.Configure(CreateOpponent(opponentSettings), body);
+            pusher.PushApplied += OnOpponentPushed;
+
+            RunStarted?.Invoke();
         }
 
         public void Tick()
@@ -83,6 +110,7 @@ namespace BipedRL.Game
             }
 
             fallDetector.RobotFell -= OnRobotFell;
+            pusher.PushApplied -= OnOpponentPushed;
 
             // ML-Agents reads the robot one last time when its agent is disabled, so the agent
             // goes first, while the physics bodies still exist.
@@ -100,6 +128,9 @@ namespace BipedRL.Game
         /// <summary>Creates the strategy of this level's opponent for a new run.</summary>
         protected abstract IPushStrategy CreateOpponent(OpponentSettings settings);
 
+        /// <summary>Creates the object that scores this level. Called once.</summary>
+        protected abstract ScoreKeeper CreateScoreKeeper(ScoreSettings settings);
+
         /// <summary>Whether the run is won. Checked every frame while it is being played.</summary>
         protected abstract bool CheckWin();
 
@@ -112,6 +143,11 @@ namespace BipedRL.Game
             }
 
             robot.SetModel(robot.GetComponent<BehaviorParameters>().BehaviorName, policy);
+        }
+
+        private void OnOpponentPushed(PushCommand push)
+        {
+            OpponentPushed?.Invoke(push);
         }
 
         private void OnRobotFell()

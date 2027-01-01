@@ -4,6 +4,7 @@
         <ui:VisualElement name="status" class="status">
             <ui:Label name="time" class="time" text="20.0 s" />
             <ui:Label name="pushes" class="pushes" text="Pushes 0 / 5" />
+            <ui:Label name="score" class="pushes" text="0 points" />
             <ui:Button name="pause-button" class="small-button" text="Pause" />
         </ui:VisualElement>
         <ui:Label name="countdown" class="countdown" text="3" picking-mode="Ignore" />

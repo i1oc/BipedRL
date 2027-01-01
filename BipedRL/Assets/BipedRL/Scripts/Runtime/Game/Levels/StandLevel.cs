@@ -24,6 +24,11 @@ namespace BipedRL.Game
             return new AdversarialPushStrategy(settings);
         }
 
+        protected override ScoreKeeper CreateScoreKeeper(ScoreSettings settings)
+        {
+            return new StandScoreKeeper(this, settings);
+        }
+
         protected override bool CheckWin()
         {
             return RunTime >= duration && PushCount >= pushesToSurvive;
