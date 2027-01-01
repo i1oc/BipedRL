@@ -1,3 +1,4 @@
+using BipedRL.Robot;
 using UnityEngine;
 
 namespace BipedRL.Agents
@@ -8,6 +9,6 @@ namespace BipedRL.Agents
     /// </summary>
     public abstract class TerminationCondition : ScriptableObject, ITerminationCondition
     {
-        public abstract bool IsMet(StepContext step);
+        public abstract bool IsMet(RobotState state);
     }
 }

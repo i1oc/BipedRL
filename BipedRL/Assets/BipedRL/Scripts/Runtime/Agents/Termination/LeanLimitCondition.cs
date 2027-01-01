@@ -1,3 +1,4 @@
+using BipedRL.Robot;
 using UnityEngine;
 
 namespace BipedRL.Agents
@@ -17,9 +18,9 @@ namespace BipedRL.Agents
         [Range(0f, Mathf.PI / 2f)]
         [SerializeField] private float maxPitch = 1f;
 
-        public override bool IsMet(StepContext step)
+        public override bool IsMet(RobotState state)
         {
-            return Mathf.Abs(step.State.Roll) > maxRoll || Mathf.Abs(step.State.Pitch) > maxPitch;
+            return Mathf.Abs(state.Roll) > maxRoll || Mathf.Abs(state.Pitch) > maxPitch;
         }
     }
 }

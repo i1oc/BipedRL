@@ -43,7 +43,7 @@ namespace BipedRL.Agents
             for (int i = 0; i < terminationConditions.Count; i++)
             {
                 ITerminationCondition condition = terminationConditions[i];
-                if (condition.IsMet(step))
+                if (condition.IsMet(step.State))
                 {
                     return true;
                 }

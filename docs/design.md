@@ -110,6 +110,8 @@ it never stepped and fell after forward pushes. Stepping has to be trained, not 
   is above 1 N.
 - **Episode end (fail):** the pelvis touches the ground, or it leans more than 0.8 rad
   sideways or 1.0 rad forwards or backwards. Episodes last 20 s.
+- The fall detector of the game (`FallDetector`) uses the same end conditions, so a fall
+  means the same in the game as in training.
 - Each reward term and termination condition is a ScriptableObject asset holding its
   weight or threshold, and an episode configuration asset lists the ones in use, so each
   level or training stage can combine them differently.
