@@ -88,6 +88,9 @@ namespace BipedRL.Editor.Levels
                 var agent = root.GetComponent<LocomotionAgent>();
                 agent.Configure(LoadOrCreate<EpisodeConfig>("LevelEpisode"), null);
                 agent.MaxStep = 0;
+
+                // The level enables it once the whole robot is awake.
+                agent.enabled = false;
                 root.GetComponent<BehaviorParameters>().DeterministicInference = true;
 
                 GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, LevelAgentPrefabPath);

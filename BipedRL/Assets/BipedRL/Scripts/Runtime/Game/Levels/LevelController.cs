@@ -50,6 +50,10 @@ namespace BipedRL.Game
         {
             RunTime = 0f;
             robot = Instantiate(robotPrefab, transform.position, transform.rotation, transform);
+
+            // The prefab keeps its agent disabled: ML-Agents may place the robot as soon as the
+            // agent is enabled, and only now are all the robot's parts awake.
+            robot.enabled = true;
             LoadPolicy();
 
             RobotBody body = robot.GetComponentInChildren<RobotBody>();
