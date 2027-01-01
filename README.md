@@ -54,10 +54,15 @@ BipedRL/                  repository root
 
 ## Getting started
 
-### Run the simulation
+### Play
 
 1. Open the `BipedRL/` folder with Unity Hub (editor 6000.6.8f1).
-2. Open the main menu scene and press Play.
+2. Open `Assets/BipedRL/Scenes/Game.unity` and press Play.
+
+Push the robot with the arrow keys or WASD, restart with R and pause with Esc.
+
+To make the Windows build, use **BipedRL → Build → Build Windows Game**. It is written to
+`BipedRL/Builds/Game/` (ignored by Git).
 
 ### Set up training
 
